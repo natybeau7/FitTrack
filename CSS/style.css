@@ -610,3 +610,20 @@ footer h3 {
     margin-top: 25px;
     font-weight: bold;
 }
+.bmi-container {
+    max-width: 600px;
+    margin: 60px auto;
+    padding: 30px;
+    background-color: #1E1E1E;
+    border-radius: 10px;
+    text-align: center;
+    box-sizing: border-box;
+}
+.bmi-container h1 {
+    color: #C6F36A;
+}
+
+.bmi-container > p {
+    color: #aaaaaa;
+    line-height: 1.6;
+}
