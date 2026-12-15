@@ -193,6 +193,20 @@ nav a:hover {
         grid-template-columns: 1fr !important;
     }
 
+    .profile-container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .profile-card,
+    .fitness-card {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-buttons {
+        flex-direction: column;
+    }
+
 }
 
 #about {
@@ -471,6 +485,35 @@ footer h3 {
         grid-template-columns: 1fr !important;
         width: 100%;
     }
+       .personal-info,
+    .fitness-info {
+        width: 100%;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    .profile-card,
+    .fitness-card {
+       
+     grid-template-columns: 1fr;
+    }
+    .profile-container .profile-card,
+    .profile-container .fitness-card {
+        display: grid;
+        grid-template-columns: 1fr !important;
+        gap: 15px;
+        width: 100%;
+    }
+    .profile-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .profile-buttons a {
+        width: 100%;
+        box-sizing: border-box;
+    }
 }
 
 .workout-details-container {
@@ -643,7 +686,19 @@ footer h3 {
         background-color: #A8D94F;
         transform: translateY(-3px);
     }
-
+    .profile-buttons a:hover {
+        background-color: #A8D94F;
+        transform: translateY(-3px);
+    }
+    .profile-detail:hover {
+        border-color: #C6F36A;
+        transform: translateY(-3px);
+        transition: 0.3s ease;
+    }
+.profile-back a:hover {
+        background-color: #A8D94F;
+        transform: translateY(-3px);
+    }
 }
 .back-dashboard {
     display: inline-block;
@@ -815,4 +870,118 @@ footer h3 {
 
 .meal-card p {
     color: #aaaaaa;
+}
+.profile-container {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 25px;
+    box-sizing: border-box;
+}
+.profile-container h1 {
+    color: #C6F36A;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.profile-container > p {
+    color: #aaaaaa;
+    text-align: center;
+    margin-bottom: 30px;
+}
+.personal-info,
+.fitness-info,
+.profile-actions {
+    background-color: #1E1E1E;
+    padding: 25px;
+    border: 1px solid #333333;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+.profile-container h2 {
+    color: #C6F36A;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333333;
+    padding-bottom: 12px;
+}
+.profile-card,
+.fitness-card {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.profile-detail {
+    background-color: #252525;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #333333;
+     min-width: 0;
+     min-height:90px;
+
+    width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+.profile-detail h3 {
+    color: #C6F36A;
+    font-size: 16px;
+    margin-bottom: 8px;
+    line-height:1.6;
+}
+
+.profile-detail p {
+    color: #ffffff;
+    font-size: 15px;
+    margin: 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}.profile-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.profile-buttons a {
+    background-color: #C6F36A;
+    color: #121212;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    text-align: center;
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+.profile-footer {
+    margin-top: 30px;
+    padding: 25px 15px;
+    text-align: center;
+    border-top: 1px solid #333333;
+    color: #aaaaaa;
+    font-size: 14px;
+    line-height: 1.8;
+}
+.profile-card,
+.fitness-card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+.profile-back {
+    margin: 25px 0;
+    text-align: center;
+}
+
+.profile-back a {
+    display: inline-block;
+    background-color: #C6F36A;
+    color: #121212;
+    padding: 13px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
 }
