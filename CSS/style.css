@@ -514,6 +514,24 @@ footer h3 {
         width: 100%;
         box-sizing: border-box;
     }
+        .settings-section {
+        padding: 18px;
+    }
+
+    .settings-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .setting-card {
+        padding: 18px;
+    }
+
+    .setting-button {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
 }
 
 .workout-details-container {
@@ -698,6 +716,15 @@ footer h3 {
 .profile-back a:hover {
         background-color: #A8D94F;
         transform: translateY(-3px);
+    }
+    .setting-card:hover {
+        border-color: #C6F36A;
+        transform: translateY(-3px);
+        transition: 0.3s ease;
+    }
+
+    .setting-button:hover {
+        background-color: #A8D94F;
     }
 }
 .back-dashboard {
@@ -986,7 +1013,7 @@ footer h3 {
     font-weight: bold;
 }
 
-/* SETTINGS SECTION */
+
 
 .settings-section {
     width: 100%;
@@ -1009,7 +1036,6 @@ footer h3 {
     line-height: 1.6;
 }
 
-/* SETTINGS CARDS */
 
 .settings-container {
     display: grid;
@@ -1042,7 +1068,6 @@ footer h3 {
     line-height: 1.6;
 }
 
-/* THEME SELECT */
 
 #theme-select {
     width: 100%;
@@ -1054,7 +1079,7 @@ footer h3 {
     font-size: 14px;
 }
 
-/* NOTIFICATION TOGGLE */
+
 
 .setting-toggle {
     display: flex;
@@ -1070,8 +1095,6 @@ footer h3 {
     accent-color: #C6F36A;
 }
 
-/* SETTING BUTTONS */
-
 .setting-button {
     display: inline-block;
     width: fit-content;
@@ -1084,39 +1107,7 @@ footer h3 {
     font-size: 14px;
 }
 
-/* DESKTOP HOVER */
 
-@media (hover: hover) {
-    .setting-card:hover {
-        border-color: #C6F36A;
-        transform: translateY(-3px);
-        transition: 0.3s ease;
-    }
 
-    .setting-button:hover {
-        background-color: #A8D94F;
-    }
-}
 
-/* MOBILE RESPONSIVENESS */
 
-@media screen and (max-width: 600px) {
-    .settings-section {
-        padding: 18px;
-    }
-
-    .settings-container {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .setting-card {
-        padding: 18px;
-    }
-
-    .setting-button {
-        width: 100%;
-        box-sizing: border-box;
-        text-align: center;
-    }
-}
