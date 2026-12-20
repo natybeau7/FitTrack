@@ -9,10 +9,21 @@
 </head>
 
 <body>
+    <header>
+        <h1>FitTrack</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html" class="active">Register</a></li>
+            </ul>
+        </nav>
+    </header>
     <div class="auth-container">
         <h1>Create Account</h1>
         <p>Start your fitness journey with FitTrack.</p>
-        <form>
+        <form id="register-form" novalidate>
             <label for="fullname">Full Name</label>
             <input type="text" id="fullname" placeholder="Enter your full name" required>
 
@@ -28,12 +39,15 @@
             <input type="password" id="confirm-password" placeholder="Confirm your password" minlength="8" required>
 
             <button type="submit">Create Account</button>
+            <p id="auth-message" class="form-message"></p>
         </form>
         <p class="auth-link">
     Already have an account?
     <a href="login.html">Login</a>
 </p>
     </div>
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
 </body>
 
 </html>

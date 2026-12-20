@@ -77,9 +77,14 @@ nav a {
     transition: 0.3s;
 }
 
-nav a:hover {
+nav a:hover,
+nav a.active {
     color: #C6F36A;
     transition: 0.3s;
+}
+
+nav a.active {
+    font-weight: bold;
 }
 
 #features {
@@ -205,6 +210,13 @@ nav a:hover {
 
     .profile-buttons {
         flex-direction: column;
+    }
+
+    .auth-container {
+        width: 90%;
+        margin: 40px auto;
+        padding: 20px;
+        box-sizing: border-box;
     }
 
 }
@@ -1106,6 +1118,211 @@ footer h3 {
     font-weight: bold;
     font-size: 14px;
 }
+
+/* Form messages and interactive helper controls */
+.form-message {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    min-height: 20px;
+}
+
+.error-message {
+    color: #ff6b6b;
+}
+
+.success-message {
+    color: #C6F36A;
+}
+
+.delete-meal-btn {
+    background-color: #333333;
+    color: white;
+    border: 1px solid #444444;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.delete-meal-btn:hover {
+    background-color: #ff6b6b;
+    color: #121212;
+    border-color: #ff6b6b;
+}
+
+.weight-form-box {
+    background-color: #1E1E1E;
+    padding: 20px;
+    border: 1px solid #333333;
+    border-radius: 10px;
+    margin-top: 20px;
+    display: none;
+}
+
+.weight-form-box.show {
+    display: block;
+}
+
+.weight-form-box label {
+    display: block;
+    color: white;
+    margin-bottom: 8px;
+}
+
+.weight-form-box input {
+    width: 100%;
+    padding: 12px;
+    background-color: #252525;
+    border: 1px solid #444;
+    border-radius: 5px;
+    color: white;
+    box-sizing: border-box;
+}
+
+.weight-form-box button {
+    margin-top: 15px;
+    background-color: #C6F36A;
+    color: #121212;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.weight-form-box button:hover {
+    background-color: #A8D94F;
+}
+
+/* Light Mode Theme */
+body.light-mode {
+    background-color: #f4f6f8;
+    color: #1a1a1a;
+}
+
+body.light-mode header,
+body.light-mode #features,
+body.light-mode footer,
+body.light-mode .auth-container,
+body.light-mode .bmi-container,
+body.light-mode .meal-form,
+body.light-mode .personal-info,
+body.light-mode .fitness-info,
+body.light-mode .profile-actions,
+body.light-mode .settings-section,
+body.light-mode .weight-form-box {
+    background-color: #ffffff;
+    border-color: #dddddd;
+}
+
+body.light-mode #about {
+    background-color: #f4f6f8;
+}
+
+body.light-mode .feature-card,
+body.light-mode .dashboard-card,
+body.light-mode .activity-card,
+body.light-mode .workout-card,
+body.light-mode .exercise-card,
+body.light-mode .progress-card,
+body.light-mode .weight-history-card,
+body.light-mode .bmi-result,
+body.light-mode .nutrition-card,
+body.light-mode .meal-card,
+body.light-mode .profile-detail,
+body.light-mode .setting-card {
+    background-color: #f9fafb;
+    border-color: #dddddd;
+}
+
+body.light-mode nav a,
+body.light-mode .auth-container label,
+body.light-mode .bmi-form label,
+body.light-mode .meal-form label,
+body.light-mode .weight-form-box label,
+body.light-mode .profile-detail p,
+body.light-mode .setting-toggle,
+body.light-mode .bmi-result > p {
+    color: #1a1a1a;
+}
+
+body.light-mode #secondLine,
+body.light-mode #about p,
+body.light-mode footer,
+body.light-mode .auth-container p,
+body.light-mode .auth-link,
+body.light-mode .activity-card p,
+body.light-mode .workout-container > p,
+body.light-mode .workout-card p,
+body.light-mode .workout-details-container > p,
+body.light-mode .exercise-card p,
+body.light-mode .progress-container > p,
+body.light-mode .weight-history > p,
+body.light-mode .weight-history-card p,
+body.light-mode .bmi-container > p,
+body.light-mode .bmi-result .bmi-category,
+body.light-mode .nutrition-container > p,
+body.light-mode .meal-card p,
+body.light-mode .profile-container > p,
+body.light-mode .profile-footer,
+body.light-mode .settings-description,
+body.light-mode .setting-info p {
+    color: #555555;
+}
+
+body.light-mode .auth-container input,
+body.light-mode .bmi-form input,
+body.light-mode .meal-form input,
+body.light-mode .meal-form select,
+body.light-mode .weight-form-box input,
+body.light-mode #theme-select {
+    background-color: #ffffff;
+    color: #1a1a1a;
+    border-color: #cccccc;
+}
+
+body.light-mode header h1,
+body.light-mode footer h3,
+body.light-mode .auth-container h1,
+body.light-mode .auth-link a,
+body.light-mode .dashboard-card h3,
+body.light-mode .activity-card h3,
+body.light-mode .workout-container h1,
+body.light-mode .workout-card h2,
+body.light-mode .workout-details-container h1,
+body.light-mode .exercise-card h3,
+body.light-mode .progress-container h1,
+body.light-mode .progress-card h3,
+body.light-mode .weight-history h2,
+body.light-mode .weight-history-card h3,
+body.light-mode .bmi-container h1,
+body.light-mode .bmi-result h2,
+body.light-mode .nutrition-container h1,
+body.light-mode .nutrition-card h3,
+body.light-mode .meal-form-section h2,
+body.light-mode .meal-history h2,
+body.light-mode .meal-card h3,
+body.light-mode .profile-container h1,
+body.light-mode .profile-container h2,
+body.light-mode .profile-detail h3,
+body.light-mode .settings-section h2,
+body.light-mode .setting-info h3 {
+    color: #4f7a00;
+}
+
+body.light-mode .success-message,
+body.light-mode nav a.active {
+    color: #4f7a00;
+}
+
+body.light-mode .delete-meal-btn {
+    background-color: #e5e7eb;
+    color: #1a1a1a;
+    border-color: #cccccc;
+}
+
 
 
 

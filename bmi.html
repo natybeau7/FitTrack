@@ -9,11 +9,25 @@
 </head>
 
 <body>
+    <header>
+        <h1>FitTrack</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="workouts.html">Workouts</a></li>
+                <li><a href="progress.html">Progress</a></li>
+                <li><a href="bmi.html" class="active">BMI</a></li>
+                <li><a href="nutrition.html">Nutrition</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
     <div class="bmi-container">
         <h1>BMI Calculator</h1>
 
         <p>Calculate your Body Mass Index and understand your fitness level.</p>
-        <form class="bmi-form">
+        <form class="bmi-form" id="bmi-form" novalidate>
             <label for="height">Height (cm)</label>
             <input type="number" id="height" placeholder="Enter your height" required>
             <label for="weight">Weight (kg)</label>
@@ -22,18 +36,18 @@
         </form>
         <div class="bmi-result">
             <h2>Your BMI Result</h2>
-            <p>--</p>
+            <p id="bmi-value">--</p>
+            <p id="bmi-category">Enter your details to calculate BMI.</p>
+            <p id="bmi-message"></p>
         </div>
         <div class="profile-back">
-            <a href="dashboard.html">
-                <span>&larr;</span>
-                Back to Dashboard
-            </a>
+            <a href="dashboard.html"><span>&larr;</span>Back to Dashboard </a>
         </div>
 
         <p class="bmi-category">Your fitness category will appear here.</p>
     </div>
-
+    <script src="js/theme.js"></script>
+    <script src="js/bmi.js"></script>
 </body>
 
 </html>

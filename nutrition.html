@@ -9,6 +9,20 @@
 </head>
 
 <body>
+    <header>
+        <h1>FitTrack</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="workouts.html">Workouts</a></li>
+                <li><a href="progress.html">Progress</a></li>
+                <li><a href="bmi.html">BMI</a></li>
+                <li><a href="nutrition.html" class="active">Nutrition</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
     <div class="nutrition-container">
         <h1>Nutrition Tracking</h1>
         <p>Track your daily meals and manage your calorie intake.</p>
@@ -17,22 +31,22 @@
             <div class="nutrition-cards">
                 <div class="nutrition-card">
                     <h3>Daily Calories</h3>
-                    <p>0 kcal</p>
+                    <p id="daily-calories">0 kcal</p>
                 </div>
                 <div class="nutrition-card">
                     <h3>Daily Goal</h3>
-                    <p>2000 kcal</p>
+                    <p id="daily-goal">2000 kcal</p>
                 </div>
                 <div class="nutrition-card">
                     <h3>Remaining</h3>
-                    <p>2000 kcal</p>
+                    <p id="remaining-calories">2000 kcal</p>
                 </div>
 
             </div>
         </section>
         <section class="meal-form-section">
             <h2>Record Your Meal</h2>
-            <form class="meal-form">
+            <form class="meal-form" id="meal-form" novalidate>
                 <label for="meal-name">Meal Name</label>
                 <input type="text" id="meal-name" placeholder="e.g. Chicken and Rice" required>
                 <label for="meal-type">Meal Type</label>
@@ -46,14 +60,16 @@
                 <label for="calories">Calories (kcal)</label>
                 <input type="number" id="calories" placeholder="Enter calories" min="1" required>
                 <button type="submit">Add Meal</button>
+                <p id="meal-message" class="form-message"></p>
             </form>
         </section>
         <section class="meal-history">
             <h2>Today's Meals</h2>
-            <div class="meal-card">
-                <h3>Breakfast</h3>
-                <p>Oatmeal and Banana</p>
-                <p>350 kcal</p>
+            <div id="meal-list">
+                <div class="meal-card">
+                    <h3>No meals yet</h3>
+                    <p>Add your first meal above to start tracking.</p>
+                </div>
             </div>
         </section>
         <div class="profile-back">
@@ -65,6 +81,8 @@
 
     </div>
 
+    <script src="js/theme.js"></script>
+    <script src="js/nutrition.js"></script>
 </body>
 
 </html>

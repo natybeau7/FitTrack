@@ -9,44 +9,52 @@
 </head>
 
 <body>
-    <div class="dashboard-container">
+    <header>
+        <h1>FitTrack</h1>
         <nav>
-            <a href="index.html">Home</a>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="workouts.html">Workouts</a>
-            <a href="progress.html">Progress</a>
-            <a href="nutrition.html">Nutrition</a>
-            <a href="profile.html">Profile</a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="workouts.html">Workouts</a></li>
+                <li><a href="progress.html">Progress</a></li>
+                <li><a href="bmi.html">BMI</a></li>
+                <li><a href="nutrition.html">Nutrition</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
         </nav>
-        <h1>Welcome to FitTrack</h1>
+    </header>
+    <div class="dashboard-container">
+        <h1 id="dash-welcome">Welcome to FitTrack</h1>
         <p>Track your fitness journey and stay consistent.</p>
         <div class="dashboard-cards">
             <div class="dashboard-card">
                 <h3>Today's Workouts</h3>
-                <p>0</p>
+                <p id="dash-workouts">0</p>
             </div>
 
             <div class="dashboard-card">
                 <h3>Current Weight</h3>
-                <p>-- kg</p>
+                <p id="dash-weight">-- kg</p>
             </div>
 
             <div class="dashboard-card">
                 <h3>Your BMI</h3>
-                <p>--</p>
+                <p id="dash-bmi">--</p>
             </div>
 
             <div class="dashboard-card">
                 <h3>Daily Calories</h3>
-                <p>0 kcal</p>
+                <p id="dash-calories">0 kcal</p>
             </div>
         </div>
         <section class="recent-activity">
             <h2>Recent Activity</h2>
 
-            <div class="activity-card">
-                <h3>No activity yet</h3>
-                <p>Your workout and fitness activities will appear here.</p>
+            <div id="recent-activity-list">
+                <div class="activity-card">
+                    <h3>No activity yet</h3>
+                    <p>Your workout and fitness activities will appear here.</p>
+                </div>
             </div>
         </section>
         <section class="quick-actions">
@@ -54,10 +62,12 @@
 
             <div class="action-container">
                 <a href="workouts.html">Log Workout</a>
-                <a href="#record-weight-btn">Record Weight</a>
+                <a href="progress.html">Record Weight</a>
                 <a href="nutrition.html">Add Meal</a>
                 <a href="bmi.html">Calculate BMI</a>
             </div>
         </section>
     </div>
+    <script src="js/theme.js"></script>
+    <script src="js/dashboard.js"></script>
 </body>
