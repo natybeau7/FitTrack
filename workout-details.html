@@ -9,11 +9,25 @@
 </head>
 
 <body>
+    <header>
+        <h1>FitTrack</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="workouts.html" class="active">Workouts</a></li>
+                <li><a href="progress.html">Progress</a></li>
+                <li><a href="bmi.html">BMI</a></li>
+                <li><a href="nutrition.html">Nutrition</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
     <div class="workout-details-container" id="beginner">
-        <h1>Beginner Full Body</h1>
-        <p>A simple workout plan to help beginners build strength and fitness.</p>
+        <h1 id="workout-title">Beginner Full Body</h1>
+        <p id="workout-description">A simple workout plan to help beginners build strength and fitness.</p>
         <h2>Workout Schedule</h2>
-        <div class="exercise-list">
+        <div class="exercise-list" id="exercise-list">
 
             <div class="exercise-card">
                 <h3>Push-ups</h3>
@@ -42,8 +56,9 @@
                 <p>Instructions: Jump while spreading your legs and raising your arms.</p>
             </div>
         </div>
-        <button class="complete-workout">Complete Workout</button>
-        <p>3 Days Per Week</p>
+        <button class="complete-workout" onclick="completeWorkout()">Complete Workout</button>
+        <p id="workout-message" class="form-message"></p>
+        <p id="workout-schedule">3 Days Per Week</p>
         <div class="profile-back">
             <a href="workouts.html">
                 <span>&larr;</span>
@@ -52,5 +67,6 @@
         </div>
     </div>
 
-
+    <script src="js/theme.js"></script>
+    <script src="js/workouts.js"></script>
 </body>

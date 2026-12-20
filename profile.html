@@ -9,6 +9,20 @@
 </head>
 
 <body>
+    <header>
+        <h1>FitTrack</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="workouts.html">Workouts</a></li>
+                <li><a href="progress.html">Progress</a></li>
+                <li><a href="bmi.html">BMI</a></li>
+                <li><a href="nutrition.html">Nutrition</a></li>
+                <li><a href="profile.html" class="active">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
     <div class="profile-container">
         <h1>My Profile</h1>
         <p>Manage your personal information and fitness details.</p>
@@ -17,17 +31,17 @@
             <div class="profile-card">
                 <div class="profile-detail">
                     <h3>Full Name</h3>
-                    <p>Your Name</p>
+                    <p id="profile-name">Your Name</p>
                 </div>
 
                 <div class="profile-detail">
                     <h3>Email Address</h3>
-                    <p>your@email.com</p>
+                    <p id="profile-email">your@email.com</p>
                 </div>
 
                 <div class="profile-detail">
                     <h3>Height</h3>
-                    <p>175 cm</p>
+                    <p id="profile-height">175 cm</p>
                 </div>
 
                 <div class="profile-detail">
@@ -35,6 +49,7 @@
                     <p>December 2026</p>
                 </div>
             </div>
+            <p id="settings-message" class="form-message"></p>
         </section>
         <section class="fitness-info">
             <h2>Fitness Information</h2>
@@ -89,7 +104,7 @@
                         <p>Choose your preferred display theme.</p>
                     </div>
 
-                    <select id="theme-select">
+                    <select id="theme-select" onchange="changeTheme()">
                         <option value="dark">Dark Mode</option>
                         <option value="light">Light Mode</option>
                     </select>
@@ -103,7 +118,7 @@
                     </div>
 
                     <label class="setting-toggle">
-                        <input type="checkbox" id="notifications">
+                        <input type="checkbox" id="notifications" onchange="toggleNotifications()">
                         <span>Enable reminders</span>
                     </label>
                 </div>
@@ -129,6 +144,7 @@
                 </div>
 
             </div>
+            <p id="settings-message" class="form-message"></p>
         </section>
 
         <section class="profile-actions">
@@ -136,8 +152,9 @@
             <div class="profile-buttons">
                 <a href="#">Edit Profile</a>
                 <a href="#">Change Password</a>
-                <a href="#">Logout</a>
+                <a href="login.html" onclick="logoutUser()">Logout</a>
             </div>
+            <p id="settings-message" class="form-message"></p>
         </section>
         <div class="profile-back">
             <a href="dashboard.html">
@@ -152,6 +169,8 @@
         </footer>
     </div>
 
+    <script src="js/theme.js"></script>
+    <script src="js/profile.js"></script>
 </body>
 
 </html>
