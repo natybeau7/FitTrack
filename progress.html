@@ -9,73 +9,124 @@
 </head>
 
 <body>
-    <header>
-        <h1>FitTrack</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="dashboard.html">Dashboard</a></li>
-                <li><a href="workouts.html">Workouts</a></li>
-                <li><a href="progress.html" class="active">Progress</a></li>
-                <li><a href="bmi.html">BMI</a></li>
-                <li><a href="nutrition.html">Nutrition</a></li>
-                <li><a href="profile.html">Profile</a></li>
-            </ul>
-        </nav>
-    </header>
-    <div class="progress-container">
+    <div class="app-shell">
+        <aside class="app-sidebar">
+            <div class="sidebar-top">
+                <a href="index.html" class="brand-mark sidebar-brand">
+                    <span class="brand-icon" aria-hidden="true">FT</span>
+                    <span class="brand-text">FitTrack</span>
+                </a>
 
-        <h1>Your Progress</h1>
-
-        <p>Track your fitness journey and see how far you've come.</p>
-        <section class="progress-summary">
-            <h2>Progress Overview</h2>
-            <div class="progress-cards">
-
-                <div class="progress-card">
-                    <h3>Current Weight</h3>
-                    <p id="current-weight">-- kg</p>
-                </div>
-
-                <div class="progress-card">
-                    <h3>Starting Weight</h3>
-                    <p id="starting-weight">-- kg</p>
-                </div>
-
-                <div class="progress-card">
-                    <h3>Weight Lost</h3>
-                    <p id="weight-lost">0 kg</p>
-                </div>
-
+                <nav class="sidebar-nav" aria-label="Member navigation">
+                    <a href="index.html"><span class="sidebar-nav-icon" aria-hidden="true">🏠</span><span>Home</span></a>
+                    <a href="dashboard.html"><span class="sidebar-nav-icon" aria-hidden="true">📊</span><span>Dashboard</span></a>
+                    <a href="workouts.html"><span class="sidebar-nav-icon" aria-hidden="true">🏋️</span><span>Workouts</span></a>
+                    <a href="progress.html" class="active" aria-current="page"><span class="sidebar-nav-icon" aria-hidden="true">📈</span><span>Progress</span></a>
+                    <a href="bmi.html"><span class="sidebar-nav-icon" aria-hidden="true">⚖️</span><span>BMI</span></a>
+                    <a href="nutrition.html"><span class="sidebar-nav-icon" aria-hidden="true">🥗</span><span>Nutrition</span></a>
+                    <a href="profile.html"><span class="sidebar-nav-icon" aria-hidden="true">👤</span><span>Profile</span></a>
+                </nav>
             </div>
-        </section>
-        <section class="weight-history">
-            <h2>Weight History</h2>
-            <p>Monitor your weight changes over time.</p>
-            <button class="record-weight" id="record-weight-btn" onclick="toggleWeightForm()">Record New Weight</button>
-            <div class="weight-form-box" id="weight-form-box">
-                <form id="weight-form" novalidate>
-                    <label for="new-weight">Weight (kg)</label>
-                    <input type="number" id="new-weight" step="0.1" placeholder="e.g. 70.5" required>
-                    <button type="submit">Save Weight</button>
-                    <p id="weight-message" class="form-message"></p>
-                </form>
+
+            <div class="sidebar-footer">
+                <a href="login.html"><span class="sidebar-nav-icon" aria-hidden="true">🚪</span><span>Logout</span></a>
             </div>
-            <div class="weight-history-card">
-                <h3>Recent Records</h3>
-                <div id="weight-history-list">
-                    <p>No weight records yet. Click "Record New Weight" to add one.</p>
+        </aside>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button id="mobile-menu-btn" type="button" class="icon-btn mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+                    <div class="topbar-title-group">
+                        <h1>Your Progress</h1>
+                        <p class="topbar-subtitle">Track your fitness journey and see how far you've come.</p>
+                    </div>
                 </div>
+
+                <div class="topbar-actions">
+                    <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme">☀️</button>
+                </div>
+            </header>
+
+            <div id="mobile-nav-drawer" class="mobile-nav-drawer">
+                <nav class="mobile-nav-grid" aria-label="Mobile navigation">
+                    <a href="index.html">Home</a>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="workouts.html">Workouts</a>
+                    <a href="progress.html" class="active">Progress</a>
+                    <a href="bmi.html">BMI</a>
+                    <a href="nutrition.html">Nutrition</a>
+                    <a href="profile.html">Profile</a>
+                    <a href="login.html">Logout</a>
+                </nav>
             </div>
-        </section>
-        <div class="profile-back">
-            <a href="dashboard.html">
-                <span>&larr;</span>
-                Back to Dashboard
-            </a>
+
+            <main class="progress-container">
+                <section class="progress-summary">
+                    <h2 style="font-size: 18px; margin-bottom: 14px;">Progress Overview</h2>
+                    <div class="progress-cards">
+                        <div class="progress-card">
+                            <h3>Current Weight</h3>
+                            <p id="current-weight">-- kg</p>
+                        </div>
+
+                        <div class="progress-card">
+                            <h3>Starting Weight</h3>
+                            <p id="starting-weight">-- kg</p>
+                        </div>
+
+                        <div class="progress-card">
+                            <h3>Weight Lost</h3>
+                            <p id="weight-lost">0 kg</p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="progress-grid">
+                    <section class="weight-history panel-card">
+                        <div>
+                            <h2>Weight History</h2>
+                            <p style="margin-top: 4px; color: var(--text-secondary); font-size: 14px;">Monitor your weight changes over time.</p>
+                        </div>
+
+                        <button class="record-weight" id="record-weight-btn" onclick="toggleWeightForm()">Record New Weight</button>
+
+                        <div class="weight-form-box" id="weight-form-box">
+                            <form id="weight-form" novalidate>
+                                <div class="form-field" style="margin-bottom: 0;">
+                                    <label for="new-weight">Weight (kg)</label>
+                                    <input type="number" id="new-weight" step="0.1" placeholder="e.g. 70.5" required>
+                                </div>
+                                <button type="submit">Save Weight</button>
+                                <p id="weight-message" class="form-message"></p>
+                            </form>
+                        </div>
+                    </section>
+
+                    <section class="weight-history-card">
+                        <div class="panel-card-header" style="margin-bottom: 12px;">
+                            <h3 style="margin-bottom: 0;">Recent Records</h3>
+                            <span class="status-badge neutral">Trend</span>
+                        </div>
+                        <div id="weight-trend-bars" class="weight-trend-bars" aria-hidden="true" style="display: none;"></div>
+                        <div id="weight-history-list">
+                            <p>No weight records yet. Click "Record New Weight" to add one.</p>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="profile-back">
+                    <a href="dashboard.html">
+                        <span>&larr;</span>
+                        Back to Dashboard
+                    </a>
+                </div>
+            </main>
         </div>
     </div>
 
     <script src="js/theme.js"></script>
     <script src="js/progress.js"></script>
 </body>
+
+</html>

@@ -48,6 +48,15 @@ function renderMeals() {
         remainingCaloriesEl.textContent = Math.abs(remaining) + " kcal over";
     }
 
+    // Update CSS calorie progress bar if present
+    let progressFill = document.getElementById("calorie-progress-fill");
+    let percentLabel = document.getElementById("calorie-percent-label");
+    if (progressFill && percentLabel) {
+        let pct = Math.min(100, Math.round((totalCalories / DAILY_GOAL) * 100));
+        progressFill.style.width = pct + "%";
+        percentLabel.textContent = pct + "% of " + DAILY_GOAL + " kcal";
+    }
+
     mealListEl.innerHTML = "";
 
     if (meals.length === 0) {

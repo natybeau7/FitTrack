@@ -9,43 +9,91 @@
 </head>
 
 <body>
-    <header>
-        <h1>FitTrack</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="dashboard.html">Dashboard</a></li>
-                <li><a href="login.html">Login</a></li>
-                <li><a href="register.html" class="active">Register</a></li>
-            </ul>
-        </nav>
-    </header>
-    <div class="auth-container">
-        <h1>Create Account</h1>
-        <p>Start your fitness journey with FitTrack.</p>
-        <form id="register-form" novalidate>
-            <label for="fullname">Full Name</label>
-            <input type="text" id="fullname" placeholder="Enter your full name" required>
+    <div class="auth-split">
+        <aside class="auth-visual">
+            <a href="index.html" class="brand-mark">
+                <span class="brand-icon" aria-hidden="true">FT</span>
+                <span class="brand-text" style="color: #F5F6F4;">FitTrack</span>
+            </a>
 
-            <label for="email">Email Address</label>
-            <input type="email" id="email" placeholder="Enter your email" required>
+            <div class="auth-visual-copy">
+                <h2>Start with your baseline. Measure every milestone.</h2>
+                <p>
+                    Create your FitTrack account with your height to personalize your profile, BMI tracking, and workout progress.
+                </p>
+                <div class="auth-visual-stats">
+                    <span class="auth-visual-chip">Fast Onboarding</span>
+                    <span class="auth-visual-chip">Dark &amp; Light Mode</span>
+                </div>
+            </div>
 
-            <label for="height">Height (cm)</label>
-            <input type="number" id="height" placeholder="e.g. 175" required>
-            <label for="password">Password</label>
-            <input type="password" id="password" placeholder="Create a password" minlength="8" required>
+            <p style="font-size: 12px; color: #A8ACA3;">FitTrack Fitness Management</p>
+        </aside>
 
-            <label for="confirm-password">Confirm Password</label>
-            <input type="password" id="confirm-password" placeholder="Confirm your password" minlength="8" required>
+        <main class="auth-panel">
+            <header class="auth-panel-top">
+                <a href="index.html" class="brand-mark">
+                    <span class="brand-icon" aria-hidden="true">FT</span>
+                    <span class="brand-text">FitTrack</span>
+                </a>
 
-            <button type="submit">Create Account</button>
-            <p id="auth-message" class="form-message"></p>
-        </form>
-        <p class="auth-link">
-    Already have an account?
-    <a href="login.html">Login</a>
-</p>
+                <div class="auth-panel-links">
+                    <a href="index.html">Home</a>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="login.html">Login</a>
+                    <a href="register.html" class="active" style="color: var(--text-accent);">Register</a>
+                    <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme">☀️</button>
+                </div>
+            </header>
+
+            <div class="auth-container">
+                <h1>Create Account</h1>
+                <p>Start your fitness journey with FitTrack.</p>
+
+                <form id="register-form" novalidate>
+                    <div class="form-field">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" placeholder="Enter your full name" autocomplete="name" required>
+                    </div>
+
+                    <div class="auth-grid-2">
+                        <div class="form-field">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="Enter your email" autocomplete="email" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height" placeholder="e.g. 175" required>
+                        </div>
+                    </div>
+
+                    <div class="auth-grid-2">
+                        <div class="form-field">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" placeholder="Min. 8 characters" minlength="8" autocomplete="new-password" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="confirm-password">Confirm Password</label>
+                            <input type="password" id="confirm-password" placeholder="Confirm password" minlength="8" autocomplete="new-password" required>
+                        </div>
+                    </div>
+
+                    <button type="submit">Create Account</button>
+                    <p id="auth-message" class="form-message"></p>
+                </form>
+
+                <p class="auth-link">
+                    Already have an account?
+                    <a href="login.html">Login</a>
+                </p>
+            </div>
+
+            <p class="auth-footer-note">&copy; 2026 FitTrack. All rights reserved.</p>
+        </main>
     </div>
+
     <script src="js/theme.js"></script>
     <script src="js/auth.js"></script>
 </body>

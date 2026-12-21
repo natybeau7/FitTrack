@@ -4,75 +4,253 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FitTrack</title>
+    <title>FitTrack — Fitness Management Platform</title>
     <link rel="stylesheet" href="CSS/style.css">
 </head>
 
 <body>
-    <header>
-        <h1>FitTrack</h1>
-        <nav>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#features">Features</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a href="#home" class="brand-mark">
+                <span class="brand-icon" aria-hidden="true">FT</span>
+                <span class="brand-text">FitTrack</span>
+            </a>
 
+            <nav class="site-nav" aria-label="Primary navigation">
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme">☀️</button>
+                <a href="login.html" class="btn-secondary">Login</a>
+                <a href="register.html" class="btn">Sign Up</a>
+                <button id="mobile-menu-btn" type="button" class="icon-btn mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+            </div>
+        </div>
+
+        <div id="mobile-nav-drawer" class="mobile-nav-drawer">
+            <nav class="mobile-nav-grid" aria-label="Mobile navigation">
+                <a href="#home" class="active">Home</a>
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Create Account</a>
+            </nav>
+        </div>
     </header>
+
     <main>
-        <section id="home">
-            <p id="firstLine">YOUR FITNESS JOURNEY STARTS HERE</p>
-            <h1>Build Strength. Track Progress. Stay Fit.</h1>
-            <p id="secondLine">Welcome to FitTrack, your ultimate fitness companion! Track your workouts, monitor your
-                progress, and
-                achieve your fitness goals with ease.
-            </p>
-            <a href="login.html" class="btn">Get Started</a>
-            <a href="#features" class="btn">Learn More</a>
-        </section>
-        <section id="features">
-            <h2>Our Features</h2>
-            <p>Everything you need to achieve your fitness goals.</p>
-            <div class="feature-container">
+        <section id="home" class="hero-section">
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <div class="hero-pill">
+                        <span class="hero-pill-dot" aria-hidden="true"></span>
+                        <span id="firstLine">YOUR FITNESS JOURNEY STARTS HERE</span>
+                    </div>
 
-                <div class="feature-card">
-                    <h3>Workout Plans</h3>
-                    <p>Create and follow workout plans.</p>
+                    <h1>Build Strength. Track Progress. Stay Fit.</h1>
+
+                    <p id="secondLine">
+                        Welcome to FitTrack, your ultimate fitness companion! Track your workouts, monitor your progress, and achieve your fitness goals with ease.
+                    </p>
+
+                    <div class="hero-ctas">
+                        <a href="login.html" class="btn">Get Started &rarr;</a>
+                        <a href="#features" class="btn-secondary">Learn More</a>
+                    </div>
+
+                    <div class="hero-metrics">
+                        <div>
+                            <div class="hero-metric-value tabular-nums">4</div>
+                            <div class="hero-metric-label">Core Modules</div>
+                        </div>
+                        <div>
+                            <div class="hero-metric-value tabular-nums">4 Plans</div>
+                            <div class="hero-metric-label">Structured Splits</div>
+                        </div>
+                        <div>
+                            <div class="hero-metric-value accent tabular-nums">100%</div>
+                            <div class="hero-metric-label">Member Focused</div>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="feature-card">
-                    <h3>Progress Tracking</h3>
-                    <p>Monitor your fitness progress.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>BMI Calculator</h3>
-                    <p>Calculate your body mass index.</p>
-                </div>
+                <div class="hero-visual-card" aria-label="FitTrack Member Overview">
+                    <div class="hero-visual-header">
+                        <div>
+                            <div class="mono-tag" style="color: var(--text-accent);">MEMBER WORKSPACE</div>
+                            <h2 style="font-size: 18px; margin-top: 2px;">Daily Fitness Snapshot</h2>
+                        </div>
+                        <span class="status-badge">Active Plan</span>
+                    </div>
 
-                <div class="feature-card">
-                    <h3>Nutrition Tracking</h3>
-                    <p>Track your meals and daily calories.</p>
+                    <div class="hero-visual-stats">
+                        <div class="hero-mini-stat">
+                            <span>Workout Plans</span>
+                            <strong class="tabular-nums">4 Splits</strong>
+                        </div>
+                        <div class="hero-mini-stat">
+                            <span>BMI Check</span>
+                            <strong class="tabular-nums">Instant</strong>
+                        </div>
+                        <div class="hero-mini-stat">
+                            <span>Calorie Target</span>
+                            <strong class="tabular-nums">2,000 kcal</strong>
+                        </div>
+                        <div class="hero-mini-stat">
+                            <span>Weight Log</span>
+                            <strong class="tabular-nums">Tracked</strong>
+                        </div>
+                    </div>
+
+                    <div class="hero-streak-bar">
+                        <div class="hero-streak-top">
+                            <span>Weekly Consistency</span>
+                            <span class="mono-tag" style="color: var(--text-accent);">4 / 5 sessions</span>
+                        </div>
+                        <div class="streak-segments" aria-hidden="true">
+                            <span class="streak-seg filled"></span>
+                            <span class="streak-seg filled"></span>
+                            <span class="streak-seg filled"></span>
+                            <span class="streak-seg filled"></span>
+                            <span class="streak-seg"></span>
+                        </div>
+                    </div>
                 </div>
             </div>
-
         </section>
+
+        <section id="features">
+            <div class="section-inner">
+                <div class="section-header">
+                    <span class="section-eyebrow">Core Capabilities</span>
+                    <h2>Our Features</h2>
+                    <p>Everything you need to achieve your fitness goals.</p>
+                </div>
+
+                <div class="feature-container">
+                    <div class="feature-card">
+                        <div class="feature-card-top">
+                            <span class="feature-icon-box" aria-hidden="true">W</span>
+                            <span class="feature-num">01</span>
+                        </div>
+                        <h3>Workout Plans</h3>
+                        <p>Create and follow workout plans tailored to strength, weight loss, muscle building, and endurance.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-card-top">
+                            <span class="feature-icon-box" aria-hidden="true">P</span>
+                            <span class="feature-num">02</span>
+                        </div>
+                        <h3>Progress Tracking</h3>
+                        <p>Monitor your fitness progress, record body weight entries, and review your weight history over time.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-card-top">
+                            <span class="feature-icon-box" aria-hidden="true">B</span>
+                            <span class="feature-num">03</span>
+                        </div>
+                        <h3>BMI Calculator</h3>
+                        <p>Calculate your body mass index in seconds and view your fitness category with clear guidance.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-card-top">
+                            <span class="feature-icon-box" aria-hidden="true">N</span>
+                            <span class="feature-num">04</span>
+                        </div>
+                        <h3>Nutrition Tracking</h3>
+                        <p>Track your meals and daily calories across breakfast, lunch, dinner, and snacks.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="about">
-            <h2>About FitTrack</h2>
-            <p>
-                FitTrack helps you manage your fitness journey in one place.
-                Plan workouts, track your progress, monitor your BMI,
-                and manage your daily nutrition.
-            </p>
+            <div class="about-grid">
+                <div class="about-highlights">
+                    <div class="about-highlight-item">
+                        <span class="about-check" aria-hidden="true">✓</span>
+                        <div>
+                            <h3>Dark &amp; Light Mode Ready</h3>
+                            <p>High-contrast charcoal for evening gym sessions and crisp light surfaces for daytime planning.</p>
+                        </div>
+                    </div>
+                    <div class="about-highlight-item">
+                        <span class="about-check" aria-hidden="true">✓</span>
+                        <div>
+                            <h3>Fast Member Onboarding</h3>
+                            <p>Register with your height and jump straight into BMI calculation, workouts, and calorie logs.</p>
+                        </div>
+                    </div>
+                    <div class="about-highlight-item">
+                        <span class="about-check" aria-hidden="true">✓</span>
+                        <div>
+                            <h3>All Essentials in One Place</h3>
+                            <p>No noisy social feeds — just structured training plans, weight tracking, and daily nutrition.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-copy">
+                    <span class="section-eyebrow">About FitTrack</span>
+                    <h2>About FitTrack</h2>
+                    <p>
+                        FitTrack helps you manage your fitness journey in one place. Plan workouts, track your progress, monitor your BMI, and manage your daily nutrition with a focused, distraction-free interface.
+                    </p>
+                    <div>
+                        <a href="register.html" class="btn">Create Free Account</a>
+                    </div>
+                </div>
+            </div>
         </section>
-
     </main>
-    <footer id="contact">
-        <h3>FitTrack</h3>
-        <p>Your fitness journey, our commitment.</p>
 
-        <p>&copy; 2026 FitTrack. All rights reserved.</p>
+    <footer id="contact" class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="brand-mark" style="margin-bottom: 10px;">
+                    <span class="brand-icon" aria-hidden="true">FT</span>
+                    <span class="brand-text">FitTrack</span>
+                </div>
+                <p>Your fitness journey, our commitment.</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Platform</h3>
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#about">About FitTrack</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>Member Access</h3>
+                <a href="login.html">Login</a>
+                <a href="register.html">Create Account</a>
+                <a href="dashboard.html">Dashboard</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>Tools</h3>
+                <a href="workouts.html">Workout Plans</a>
+                <a href="progress.html">Progress Tracking</a>
+                <a href="bmi.html">BMI Calculator</a>
+                <a href="nutrition.html">Nutrition</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 FitTrack. All rights reserved.</p>
+            <p>Stay Consistent. Stay Strong.</p>
+        </div>
     </footer>
 
     <script src="js/theme.js"></script>
