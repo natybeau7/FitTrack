@@ -9,43 +9,123 @@
 </head>
 
 <body>
-    <header>
-        <h1>FitTrack</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="dashboard.html">Dashboard</a></li>
-                <li><a href="workouts.html">Workouts</a></li>
-                <li><a href="progress.html">Progress</a></li>
-                <li><a href="bmi.html" class="active">BMI</a></li>
-                <li><a href="nutrition.html">Nutrition</a></li>
-                <li><a href="profile.html">Profile</a></li>
-            </ul>
-        </nav>
-    </header>
-    <div class="bmi-container">
-        <h1>BMI Calculator</h1>
+    <div class="app-shell">
+        <aside class="app-sidebar">
+            <div class="sidebar-top">
+                <a href="index.html" class="brand-mark sidebar-brand">
+                    <span class="brand-icon" aria-hidden="true">FT</span>
+                    <span class="brand-text">FitTrack</span>
+                </a>
 
-        <p>Calculate your Body Mass Index and understand your fitness level.</p>
-        <form class="bmi-form" id="bmi-form" novalidate>
-            <label for="height">Height (cm)</label>
-            <input type="number" id="height" placeholder="Enter your height" required>
-            <label for="weight">Weight (kg)</label>
-            <input type="number" id="weight" placeholder="Enter your weight" required>
-            <button type="submit">Calculate BMI</button>
-        </form>
-        <div class="bmi-result">
-            <h2>Your BMI Result</h2>
-            <p id="bmi-value">--</p>
-            <p id="bmi-category">Enter your details to calculate BMI.</p>
-            <p id="bmi-message"></p>
-        </div>
-        <div class="profile-back">
-            <a href="dashboard.html"><span>&larr;</span>Back to Dashboard </a>
-        </div>
+                <nav class="sidebar-nav" aria-label="Member navigation">
+                    <a href="index.html"><span class="sidebar-nav-icon" aria-hidden="true">🏠</span><span>Home</span></a>
+                    <a href="dashboard.html"><span class="sidebar-nav-icon" aria-hidden="true">📊</span><span>Dashboard</span></a>
+                    <a href="workouts.html"><span class="sidebar-nav-icon" aria-hidden="true">🏋️</span><span>Workouts</span></a>
+                    <a href="progress.html"><span class="sidebar-nav-icon" aria-hidden="true">📈</span><span>Progress</span></a>
+                    <a href="bmi.html" class="active" aria-current="page"><span class="sidebar-nav-icon" aria-hidden="true">⚖️</span><span>BMI</span></a>
+                    <a href="nutrition.html"><span class="sidebar-nav-icon" aria-hidden="true">🥗</span><span>Nutrition</span></a>
+                    <a href="profile.html"><span class="sidebar-nav-icon" aria-hidden="true">👤</span><span>Profile</span></a>
+                </nav>
+            </div>
 
-        <p class="bmi-category">Your fitness category will appear here.</p>
+            <div class="sidebar-footer">
+                <a href="login.html"><span class="sidebar-nav-icon" aria-hidden="true">🚪</span><span>Logout</span></a>
+            </div>
+        </aside>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button id="mobile-menu-btn" type="button" class="icon-btn mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+                    <div class="topbar-title-group">
+                        <h1>BMI Calculator</h1>
+                        <p class="topbar-subtitle">Calculate your Body Mass Index and understand your fitness level.</p>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme">☀️</button>
+                </div>
+            </header>
+
+            <div id="mobile-nav-drawer" class="mobile-nav-drawer">
+                <nav class="mobile-nav-grid" aria-label="Mobile navigation">
+                    <a href="index.html">Home</a>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="workouts.html">Workouts</a>
+                    <a href="progress.html">Progress</a>
+                    <a href="bmi.html" class="active">BMI</a>
+                    <a href="nutrition.html">Nutrition</a>
+                    <a href="profile.html">Profile</a>
+                    <a href="login.html">Logout</a>
+                </nav>
+            </div>
+
+            <main class="bmi-page-container">
+                <div class="bmi-grid">
+                    <section class="bmi-container">
+                        <div>
+                            <h2>Your Measurements</h2>
+                            <p style="margin-top: 4px;">Enter height in centimeters and weight in kilograms.</p>
+                        </div>
+
+                        <form class="bmi-form" id="bmi-form" novalidate>
+                            <div class="form-field" style="margin-bottom: 0;">
+                                <label for="height">Height (cm)</label>
+                                <input type="number" id="height" placeholder="Enter your height" required>
+                            </div>
+
+                            <div class="form-field" style="margin-bottom: 0;">
+                                <label for="weight">Weight (kg)</label>
+                                <input type="number" id="weight" placeholder="Enter your weight" required>
+                            </div>
+
+                            <button type="submit">Calculate BMI</button>
+                        </form>
+                    </section>
+
+                    <section class="bmi-result">
+                        <div class="bmi-result-header">
+                            <div>
+                                <h2>Your BMI Result</h2>
+                                <p style="font-size: 13px; color: var(--text-secondary);">Updated from your measurements</p>
+                            </div>
+                            <span class="status-badge">BMI Scale</span>
+                        </div>
+
+                        <div class="bmi-readout">
+                            <p id="bmi-value">--</p>
+                            <span class="bmi-unit">kg/m&sup2;</span>
+                        </div>
+
+                        <p id="bmi-category">Enter your details to calculate BMI.</p>
+
+                        <div>
+                            <div class="bmi-scale-bar" aria-hidden="true">
+                                <div class="bmi-scale-seg under"></div>
+                                <div class="bmi-scale-seg normal"></div>
+                                <div class="bmi-scale-seg over"></div>
+                                <div class="bmi-scale-seg obese"></div>
+                            </div>
+                            <div class="bmi-scale-labels" style="margin-top: 6px;">
+                                <span>Under (&lt;18.5)</span>
+                                <span>Normal (18.5–24.9)</span>
+                                <span>Over (25–29.9)</span>
+                                <span>Obese (30+)</span>
+                            </div>
+                        </div>
+
+                        <p id="bmi-message" class="form-message" style="margin-top: 0;"></p>
+                    </section>
+                </div>
+
+                <div class="profile-back">
+                    <a href="dashboard.html"><span>&larr;</span>Back to Dashboard</a>
+                </div>
+            </main>
+        </div>
     </div>
+
     <script src="js/theme.js"></script>
     <script src="js/bmi.js"></script>
 </body>

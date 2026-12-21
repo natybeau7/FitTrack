@@ -9,164 +9,207 @@
 </head>
 
 <body>
-    <header>
-        <h1>FitTrack</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="dashboard.html">Dashboard</a></li>
-                <li><a href="workouts.html">Workouts</a></li>
-                <li><a href="progress.html">Progress</a></li>
-                <li><a href="bmi.html">BMI</a></li>
-                <li><a href="nutrition.html">Nutrition</a></li>
-                <li><a href="profile.html" class="active">Profile</a></li>
-            </ul>
-        </nav>
-    </header>
-    <div class="profile-container">
-        <h1>My Profile</h1>
-        <p>Manage your personal information and fitness details.</p>
-        <section class="personal-info">
-            <h2>Personal Information</h2>
-            <div class="profile-card">
-                <div class="profile-detail">
-                    <h3>Full Name</h3>
-                    <p id="profile-name">Your Name</p>
-                </div>
+    <div class="app-shell">
+        <aside class="app-sidebar">
+            <div class="sidebar-top">
+                <a href="index.html" class="brand-mark sidebar-brand">
+                    <span class="brand-icon" aria-hidden="true">FT</span>
+                    <span class="brand-text">FitTrack</span>
+                </a>
 
-                <div class="profile-detail">
-                    <h3>Email Address</h3>
-                    <p id="profile-email">your@email.com</p>
-                </div>
-
-                <div class="profile-detail">
-                    <h3>Height</h3>
-                    <p id="profile-height">175 cm</p>
-                </div>
-
-                <div class="profile-detail">
-                    <h3>Member Since</h3>
-                    <p>December 2026</p>
-                </div>
-            </div>
-            <p id="settings-message" class="form-message"></p>
-        </section>
-        <section class="fitness-info">
-            <h2>Fitness Information</h2>
-            <div class="fitness-card">
-
-                <div class="profile-detail">
-                    <h3>Fitness Goal</h3>
-                    <p>Build Muscle</p>
-                </div>
-
-                <div class="profile-detail">
-                    <h3>Activity Level</h3>
-                    <p>Moderately Active</p>
-                </div>
-
-                <div class="profile-detail">
-                    <h3>Preferred Workout</h3>
-                    <p>Strength Training</p>
-                </div>
-
-                <div class="profile-detail">
-                    <h3>Workout Frequency</h3>
-                    <p>4 Days Per Week</p>
-                </div>
-
-                <div class="profile-detail">
-                    <h3>Fitness Experience</h3>
-                    <p>Intermediate</p>
-                </div>
-
-                <div class="profile-detail">
-                    <h3>Fitness Target</h3>
-                    <p>Improve Strength and Endurance</p>
-                </div>
-
+                <nav class="sidebar-nav" aria-label="Member navigation">
+                    <a href="index.html"><span class="sidebar-nav-icon" aria-hidden="true">🏠</span><span>Home</span></a>
+                    <a href="dashboard.html"><span class="sidebar-nav-icon" aria-hidden="true">📊</span><span>Dashboard</span></a>
+                    <a href="workouts.html"><span class="sidebar-nav-icon" aria-hidden="true">🏋️</span><span>Workouts</span></a>
+                    <a href="progress.html"><span class="sidebar-nav-icon" aria-hidden="true">📈</span><span>Progress</span></a>
+                    <a href="bmi.html"><span class="sidebar-nav-icon" aria-hidden="true">⚖️</span><span>BMI</span></a>
+                    <a href="nutrition.html"><span class="sidebar-nav-icon" aria-hidden="true">🥗</span><span>Nutrition</span></a>
+                    <a href="profile.html" class="active" aria-current="page"><span class="sidebar-nav-icon" aria-hidden="true">👤</span><span>Profile</span></a>
+                </nav>
             </div>
 
-        </section>
-
-        <section class="settings-section">
-            <h2>Settings</h2>
-            <p class="settings-description">
-                Customize your FitTrack experience and manage your preferences.
-            </p>
-
-            <div class="settings-container">
-
-
-                <div class="setting-card">
-                    <div class="setting-info">
-                        <h3>Appearance</h3>
-                        <p>Choose your preferred display theme.</p>
-                    </div>
-
-                    <select id="theme-select" onchange="changeTheme()">
-                        <option value="dark">Dark Mode</option>
-                        <option value="light">Light Mode</option>
-                    </select>
-                </div>
-
-
-                <div class="setting-card">
-                    <div class="setting-info">
-                        <h3>Notifications</h3>
-                        <p>Receive reminders about your fitness activities.</p>
-                    </div>
-
-                    <label class="setting-toggle">
-                        <input type="checkbox" id="notifications" onchange="toggleNotifications()">
-                        <span>Enable reminders</span>
-                    </label>
-                </div>
-
-
-                <div class="setting-card">
-                    <div class="setting-info">
-                        <h3>Account Security</h3>
-                        <p>Manage your account password.</p>
-                    </div>
-
-                    <a href="#" class="setting-button">Change Password</a>
-                </div>
-
-
-                <div class="setting-card">
-                    <div class="setting-info">
-                        <h3>Privacy</h3>
-                        <p>Manage your personal information and privacy.</p>
-                    </div>
-
-                    <a href="#" class="setting-button">Privacy Options</a>
-                </div>
-
+            <div class="sidebar-footer">
+                <a href="login.html" onclick="logoutUser()"><span class="sidebar-nav-icon" aria-hidden="true">🚪</span><span>Logout</span></a>
             </div>
-            <p id="settings-message" class="form-message"></p>
-        </section>
+        </aside>
 
-        <section class="profile-actions">
-            <h2>Account Settings</h2>
-            <div class="profile-buttons">
-                <a href="#">Edit Profile</a>
-                <a href="#">Change Password</a>
-                <a href="login.html" onclick="logoutUser()">Logout</a>
+        <div class="app-main">
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button id="mobile-menu-btn" type="button" class="icon-btn mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+                    <div class="topbar-title-group">
+                        <h1>My Profile</h1>
+                        <p class="topbar-subtitle">Manage your personal information and fitness details.</p>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme">☀️</button>
+                </div>
+            </header>
+
+            <div id="mobile-nav-drawer" class="mobile-nav-drawer">
+                <nav class="mobile-nav-grid" aria-label="Mobile navigation">
+                    <a href="index.html">Home</a>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="workouts.html">Workouts</a>
+                    <a href="progress.html">Progress</a>
+                    <a href="bmi.html">BMI</a>
+                    <a href="nutrition.html">Nutrition</a>
+                    <a href="profile.html" class="active">Profile</a>
+                    <a href="login.html" onclick="logoutUser()">Logout</a>
+                </nav>
             </div>
-            <p id="settings-message" class="form-message"></p>
-        </section>
-        <div class="profile-back">
-            <a href="dashboard.html">
-                <span>&larr;</span>
-                Back to Dashboard
-            </a>
+
+            <main class="profile-container">
+                <section class="profile-identity-card">
+                    <div class="profile-avatar-group">
+                        <div class="profile-avatar" aria-hidden="true">FT</div>
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                                <h2 style="border: none; margin: 0; padding: 0;">FitTrack Member</h2>
+                                <span class="status-badge">Active</span>
+                            </div>
+                            <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">Member Since December 2026</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="personal-info">
+                    <h2>Personal Information</h2>
+                    <div class="profile-card">
+                        <div class="profile-detail">
+                            <h3>Full Name</h3>
+                            <p id="profile-name">Your Name</p>
+                        </div>
+
+                        <div class="profile-detail">
+                            <h3>Email Address</h3>
+                            <p id="profile-email">your@email.com</p>
+                        </div>
+
+                        <div class="profile-detail">
+                            <h3>Height</h3>
+                            <p id="profile-height">175 cm</p>
+                        </div>
+
+                        <div class="profile-detail">
+                            <h3>Member Since</h3>
+                            <p>December 2026</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="fitness-info">
+                    <h2>Fitness Information</h2>
+                    <div class="fitness-card">
+                        <div class="profile-detail">
+                            <h3>Fitness Goal</h3>
+                            <p>Build Muscle</p>
+                        </div>
+
+                        <div class="profile-detail">
+                            <h3>Activity Level</h3>
+                            <p>Moderately Active</p>
+                        </div>
+
+                        <div class="profile-detail">
+                            <h3>Preferred Workout</h3>
+                            <p>Strength Training</p>
+                        </div>
+
+                        <div class="profile-detail">
+                            <h3>Workout Frequency</h3>
+                            <p>4 Days Per Week</p>
+                        </div>
+
+                        <div class="profile-detail">
+                            <h3>Fitness Experience</h3>
+                            <p>Intermediate</p>
+                        </div>
+
+                        <div class="profile-detail">
+                            <h3>Fitness Target</h3>
+                            <p>Improve Strength and Endurance</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="settings-section">
+                    <h2>Settings</h2>
+                    <p class="settings-description">
+                        Customize your FitTrack experience and manage your preferences.
+                    </p>
+
+                    <div class="settings-container">
+                        <div class="setting-card">
+                            <div class="setting-info">
+                                <h3>Appearance</h3>
+                                <p>Choose your preferred display theme.</p>
+                            </div>
+
+                            <select id="theme-select" onchange="changeTheme()">
+                                <option value="dark">Dark Mode</option>
+                                <option value="light">Light Mode</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-card">
+                            <div class="setting-info">
+                                <h3>Notifications</h3>
+                                <p>Receive reminders about your fitness activities.</p>
+                            </div>
+
+                            <label class="setting-toggle">
+                                <input type="checkbox" id="notifications" onchange="toggleNotifications()">
+                                <span>Enable reminders</span>
+                            </label>
+                        </div>
+
+                        <div class="setting-card">
+                            <div class="setting-info">
+                                <h3>Account Security</h3>
+                                <p>Manage your account password.</p>
+                            </div>
+
+                            <a href="#" class="setting-button">Change Password</a>
+                        </div>
+
+                        <div class="setting-card">
+                            <div class="setting-info">
+                                <h3>Privacy</h3>
+                                <p>Manage your personal information and privacy.</p>
+                            </div>
+
+                            <a href="#" class="setting-button">Privacy Options</a>
+                        </div>
+                    </div>
+                    <p id="settings-message" class="form-message"></p>
+                </section>
+
+                <section class="profile-actions">
+                    <h2>Account Settings</h2>
+                    <div class="profile-buttons">
+                        <a href="#">Edit Profile</a>
+                        <a href="#">Change Password</a>
+                        <a href="login.html" onclick="logoutUser()">Logout</a>
+                    </div>
+                </section>
+
+                <div class="profile-back">
+                    <a href="dashboard.html">
+                        <span>&larr;</span>
+                        Back to Dashboard
+                    </a>
+                </div>
+
+                <footer class="profile-footer">
+                    <p>FitTrack Fitness Management</p>
+                    <p>Stay Consistent. Stay Strong.</p>
+                    <p>&copy; 2026 FitTrack</p>
+                </footer>
+            </main>
         </div>
-        <footer class="profile-footer">
-            <p>FitTrack Fitness Management</p>
-            <p>Stay Consistent. Stay Strong.</p>
-            <p>&copy; 2026 FitTrack</p>
-        </footer>
     </div>
 
     <script src="js/theme.js"></script>

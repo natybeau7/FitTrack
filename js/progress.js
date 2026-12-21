@@ -62,6 +62,31 @@ function renderWeights() {
         p.textContent = item.date + " — " + item.weight.toFixed(1) + " kg";
         weightHistoryList.appendChild(p);
     }
+
+    // Update lightweight CSS bar visualization if present
+    let trendEl = document.getElementById("weight-trend-bars");
+    if (trendEl) {
+        let recent = weightRecords.slice(0, 6).reverse();
+        if (recent.length > 0) {
+            trendEl.style.display = "flex";
+            trendEl.innerHTML = "";
+            let weightsOnly = recent.map(function (r) { return r.weight; });
+            let minW = Math.min.apply(null, weightsOnly);
+            let maxW = Math.max.apply(null, weightsOnly);
+            let span = maxW - minW || 1;
+            for (let j = 0; j < recent.length; j++) {
+                let pct = 35 + ((recent[j].weight - minW) / span) * 60;
+                let col = document.createElement("div");
+                col.className = "weight-bar-col";
+                col.innerHTML =
+                    '<div class="weight-bar-fill" style="height:' + pct.toFixed(0) + '%;"></div>' +
+                    '<span class="weight-bar-label">' + recent[j].weight.toFixed(1) + "</span>";
+                trendEl.appendChild(col);
+            }
+        } else {
+            trendEl.style.display = "none";
+        }
+    }
 }
 
 weightForm.onsubmit = function () {

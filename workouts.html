@@ -9,58 +9,128 @@
 </head>
 
 <body>
-    <header>
-        <h1>FitTrack</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="dashboard.html">Dashboard</a></li>
-                <li><a href="workouts.html" class="active">Workouts</a></li>
-                <li><a href="progress.html">Progress</a></li>
-                <li><a href="bmi.html">BMI</a></li>
-                <li><a href="nutrition.html">Nutrition</a></li>
-                <li><a href="profile.html">Profile</a></li>
-            </ul>
-        </nav>
-    </header>
-    <div class="workout-container">
-        <h1>Workout Plans</h1>
-        <p>Choose a workout plan and start building a stronger you.</p>
-        <div class="workout-cards">
-            <div class="workout-card">
-                <h2>Beginner Full Body</h2>
-                <p>Perfect for beginners who want to build strength and improve fitness.</p>
-                <p>Duration: 3 days/week</p>
-                <a href="workout-details.html?plan=beginner">View Plan</a>
+    <div class="app-shell">
+        <aside class="app-sidebar">
+            <div class="sidebar-top">
+                <a href="index.html" class="brand-mark sidebar-brand">
+                    <span class="brand-icon" aria-hidden="true">FT</span>
+                    <span class="brand-text">FitTrack</span>
+                </a>
+
+                <nav class="sidebar-nav" aria-label="Member navigation">
+                    <a href="index.html"><span class="sidebar-nav-icon" aria-hidden="true">🏠</span><span>Home</span></a>
+                    <a href="dashboard.html"><span class="sidebar-nav-icon" aria-hidden="true">📊</span><span>Dashboard</span></a>
+                    <a href="workouts.html" class="active" aria-current="page"><span class="sidebar-nav-icon" aria-hidden="true">🏋️</span><span>Workouts</span></a>
+                    <a href="progress.html"><span class="sidebar-nav-icon" aria-hidden="true">📈</span><span>Progress</span></a>
+                    <a href="bmi.html"><span class="sidebar-nav-icon" aria-hidden="true">⚖️</span><span>BMI</span></a>
+                    <a href="nutrition.html"><span class="sidebar-nav-icon" aria-hidden="true">🥗</span><span>Nutrition</span></a>
+                    <a href="profile.html"><span class="sidebar-nav-icon" aria-hidden="true">👤</span><span>Profile</span></a>
+                </nav>
             </div>
 
-            <div class="workout-card">
-                <h2>Weight Loss</h2>
-                <p>A workout plan designed to help burn calories and improve endurance.</p>
-                <p>Duration: 5 days/week</p>
-                <a href="workout-details.html?plan=weight-loss">View Plan</a>
+            <div class="sidebar-footer">
+                <a href="login.html"><span class="sidebar-nav-icon" aria-hidden="true">🚪</span><span>Logout</span></a>
             </div>
-            <div class="workout-card">
-                <h2>Muscle Building</h2>
-                <p>Focus on strength training and muscle development.</p>
-                <p>Duration: 4 days/week</p>
-                <a href="workout-details.html?plan=muscle-building">View Plan</a>
+        </aside>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button id="mobile-menu-btn" type="button" class="icon-btn mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+                    <div class="topbar-title-group">
+                        <h1>Workout Plans</h1>
+                        <p class="topbar-subtitle">Choose a workout plan and start building a stronger you.</p>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme">☀️</button>
+                </div>
+            </header>
+
+            <div id="mobile-nav-drawer" class="mobile-nav-drawer">
+                <nav class="mobile-nav-grid" aria-label="Mobile navigation">
+                    <a href="index.html">Home</a>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="workouts.html" class="active">Workouts</a>
+                    <a href="progress.html">Progress</a>
+                    <a href="bmi.html">BMI</a>
+                    <a href="nutrition.html">Nutrition</a>
+                    <a href="profile.html">Profile</a>
+                    <a href="login.html">Logout</a>
+                </nav>
             </div>
 
-            <div class="workout-card">
-                <h2>Cardio & Endurance</h2>
-                <p>Improve your stamina, cardiovascular health, and endurance.</p>
-                <p>Duration: 5 days/week</p>
-                <a href="workout-details.html?plan=cardio-endurance">View Plan</a>
-            </div>
-        </div>
-        <div class="profile-back">
-            <a href="dashboard.html">
-                <span>&larr;</span>
-                Back to Dashboard
-            </a>
+            <main class="workout-container">
+                <div class="workout-cards">
+                    <article class="workout-card">
+                        <div>
+                            <div class="workout-card-top">
+                                <h2>Beginner Full Body</h2>
+                                <span class="status-badge">Beginner</span>
+                            </div>
+                            <p style="margin-top: 10px;">Perfect for beginners who want to build strength and improve fitness.</p>
+                        </div>
+                        <div>
+                            <p class="workout-card-meta">Duration: 3 days/week • 4 exercises</p>
+                            <a href="workout-details.html?plan=beginner">View Plan &rarr;</a>
+                        </div>
+                    </article>
+
+                    <article class="workout-card">
+                        <div>
+                            <div class="workout-card-top">
+                                <h2>Weight Loss</h2>
+                                <span class="status-badge">Fat Burn</span>
+                            </div>
+                            <p style="margin-top: 10px;">A workout plan designed to help burn calories and improve endurance.</p>
+                        </div>
+                        <div>
+                            <p class="workout-card-meta">Duration: 5 days/week • 4 exercises</p>
+                            <a href="workout-details.html?plan=weight-loss">View Plan &rarr;</a>
+                        </div>
+                    </article>
+
+                    <article class="workout-card">
+                        <div>
+                            <div class="workout-card-top">
+                                <h2>Muscle Building</h2>
+                                <span class="status-badge neutral">Intermediate</span>
+                            </div>
+                            <p style="margin-top: 10px;">Focus on strength training and muscle development.</p>
+                        </div>
+                        <div>
+                            <p class="workout-card-meta">Duration: 4 days/week • 4 exercises</p>
+                            <a href="workout-details.html?plan=muscle-building">View Plan &rarr;</a>
+                        </div>
+                    </article>
+
+                    <article class="workout-card">
+                        <div>
+                            <div class="workout-card-top">
+                                <h2>Cardio &amp; Endurance</h2>
+                                <span class="status-badge">Stamina</span>
+                            </div>
+                            <p style="margin-top: 10px;">Improve your stamina, cardiovascular health, and endurance.</p>
+                        </div>
+                        <div>
+                            <p class="workout-card-meta">Duration: 5 days/week • 4 exercises</p>
+                            <a href="workout-details.html?plan=cardio-endurance">View Plan &rarr;</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="profile-back">
+                    <a href="dashboard.html">
+                        <span>&larr;</span>
+                        Back to Dashboard
+                    </a>
+                </div>
+            </main>
         </div>
     </div>
 
     <script src="js/theme.js"></script>
 </body>
+
+</html>
