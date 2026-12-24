@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Meal | FitTrack</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="app-sidebar" id="app-sidebar" aria-label="Site navigation">
+            <div class="sidebar-top">
+                <a href="index.html" class="brand-mark sidebar-brand">
+                    <span class="brand-icon" aria-hidden="true">FT</span>
+                    <span class="brand-text">FitTrack</span>
+                </a>
+
+                <nav class="sidebar-nav" aria-label="Member navigation">
+                    <a href="index.html"><span>Home</span></a>
+                    <a href="dashboard.html"><span>Dashboard</span></a>
+                    <a href="workouts.html"><span>Workouts</span></a>
+                    <a href="progress.html"><span>Progress</span></a>
+                    <a href="bmi.html"><span>BMI</span></a>
+                    <a href="nutrition.html" class="active" aria-current="page"><span>Nutrition</span></a>
+                    <a href="profile.html"><span>Profile</span></a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <a href="login.html"><span>Logout</span></a>
+            </div>
+        </aside>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button id="menu-btn" type="button" class="icon-btn" aria-label="Toggle navigation menu" aria-controls="app-sidebar" aria-expanded="false">☰</button>
+                    <div class="topbar-title-group">
+                        <h1>Add Meal</h1>
+                        <p class="topbar-subtitle">Search for a food or enter your own meal.</p>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme">☀️</button>
+                </div>
+            </header>
+
+            <main class="nutrition-container">
+                <div class="nutrition-grid">
+                    <section class="meal-form-section">
+                        <div class="meal-form">
+                            <h2>Find A Food</h2>
+
+                            <div class="form-field">
+                                <label for="food-search">Search Foods</label>
+                                <input type="text" id="food-search" maxlength="50" placeholder="e.g. injera, banana, rice">
+                            </div>
+                            <button type="button" class="btn-secondary" id="food-search-btn">Search</button>
+                            <p id="food-search-message" class="form-message"></p>
+                            <div id="food-results" class="result-list"></div>
+                            <p class="card-note source-note">Food data: USDA FoodData Central (values per 100 g). Ethiopian and saved foods are locally maintained estimates, not laboratory values.</p>
+                        </div>
+                    </section>
+
+                    <section class="meal-form-section">
+                        <form class="meal-form" id="meal-form" novalidate>
+                            <h2>Your Meal</h2>
+
+                            <div class="form-field">
+                                <label for="meal-name">Meal Name</label>
+                                <input type="text" id="meal-name" maxlength="100" placeholder="e.g. Chicken and Rice" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="meal-type">Meal Type</label>
+                                <select id="meal-type" required>
+                                    <option value="">Select meal type</option>
+                                    <option value="breakfast">Breakfast</option>
+                                    <option value="lunch">Lunch</option>
+                                    <option value="dinner">Dinner</option>
+                                    <option value="snack">Snack</option>
+                                </select>
+                            </div>
+
+                            <div id="selected-food" class="selected-food" style="display: none;">
+                                <p id="selected-food-name" class="selected-food-name"></p>
+                                <div class="form-field">
+                                    <label for="serving-select">Serving Size</label>
+                                    <select id="serving-select"></select>
+                                </div>
+                                <div class="form-field">
+                                    <label for="quantity">How Many Servings</label>
+                                    <input type="number" id="quantity" value="1" min="0.1" max="50" step="0.1">
+                                </div>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="calories">Calories (kcal)</label>
+                                <input type="number" id="calories" placeholder="Enter calories" min="1" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="protein">Protein (g) - optional</label>
+                                <input type="number" id="protein" placeholder="Not known" min="0" step="0.1">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="carbs">Carbohydrates (g) - optional</label>
+                                <input type="number" id="carbs" placeholder="Not known" min="0" step="0.1">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="fat">Total Fat (g) - optional</label>
+                                <input type="number" id="fat" placeholder="Not known" min="0" step="0.1">
+                            </div>
+
+                            <button type="submit" id="save-meal-btn">Save Meal</button>
+                            <p id="meal-message" class="form-message"></p>
+                        </form>
+                    </section>
+                </div>
+
+                <div class="profile-back">
+                    <a href="nutrition.html">
+                        <span>&larr;</span>
+                        Back to Nutrition
+                    </a>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/add-meal.js"></script>
+</body>
+
+</html>

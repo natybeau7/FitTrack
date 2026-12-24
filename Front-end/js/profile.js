@@ -1,41 +1,60 @@
 const themeSelect = document.getElementById("theme-select");
 const notificationsCheckbox = document.getElementById("notifications");
+const calorieGoalInput = document.getElementById("calorie-goal");
 const settingsMessage = document.getElementById("settings-message");
 
-function loadProfileAndSettings() {
-    // Load user info if registered
-    let savedUser = localStorage.getItem("fittrack_user");
-    if (savedUser) {
-        let user = JSON.parse(savedUser);
-        if (user.fullname) {
-            document.getElementById("profile-name").textContent = user.fullname;
-        }
-        if (user.email) {
-            document.getElementById("profile-email").textContent = user.email;
-        }
-        if (user.height) {
-            document.getElementById("profile-height").textContent = user.height + " cm";
-        }
-    }
+const profileForm = document.getElementById("profile-form");
+const profileNameInput = document.getElementById("edit-name");
+const profileHeightInput = document.getElementById("edit-height");
+const profileMessage = document.getElementById("profile-message");
 
-    // Load saved theme
-    let savedTheme = localStorage.getItem("fittrack_theme");
-    if (savedTheme === "light") {
-        themeSelect.value = "light";
-    } else {
-        themeSelect.value = "dark";
-    }
+function showSettingsMessage(text, isSuccess) {
+    settingsMessage.textContent = text;
+    settingsMessage.className = "form-message " + (isSuccess ? "success-message" : "error-message");
+}
 
-    // Load notification preference
-    let savedNotif = localStorage.getItem("fittrack_notifications");
-    if (savedNotif === "true") {
-        notificationsCheckbox.checked = true;
-    } else {
-        notificationsCheckbox.checked = false;
+function showProfileMessage(text, isSuccess) {
+    profileMessage.textContent = text;
+    profileMessage.className = "form-message " + (isSuccess ? "success-message" : "error-message");
+}
+
+function showProfileInfo(fullName, heightCm) {
+    document.getElementById("profile-name").textContent = fullName;
+    document.getElementById("profile-heading").textContent = fullName;
+    document.getElementById("profile-height").textContent = heightCm + " cm";
+}
+
+async function loadProfileAndSettings() {
+    try {
+        let response = await fetch("/api/profile");
+        if (response.status === 401) {
+            window.location.href = "login.html";
+            return;
+        }
+        let profile = await response.json();
+
+        showProfileInfo(profile.fullName, profile.heightCm);
+        document.getElementById("profile-email").textContent = profile.email;
+
+        let since = new Date(profile.memberSince.replace(" ", "T")).toLocaleDateString("en-US", {
+            month: "long",
+            year: "numeric"
+        });
+        document.getElementById("profile-since").textContent = since;
+        document.getElementById("profile-since-top").textContent = "Member Since " + since;
+
+        profileNameInput.value = profile.fullName;
+        profileHeightInput.value = profile.heightCm;
+
+        themeSelect.value = profile.settings.theme;
+        notificationsCheckbox.checked = profile.settings.notifications;
+        calorieGoalInput.value = profile.settings.dailyCalorieGoal;
+    } catch (error) {
+        showSettingsMessage("Could not load your profile. Please try again.", false);
     }
 }
 
-function changeTheme() {
+async function changeTheme() {
     let selected = themeSelect.value;
     localStorage.setItem("fittrack_theme", selected);
 
@@ -43,20 +62,82 @@ function changeTheme() {
         applySavedTheme();
     }
 
-    settingsMessage.textContent = "Theme updated to " + (selected === "light" ? "Light Mode" : "Dark Mode") + ".";
-    settingsMessage.className = "form-message success-message";
+    let answer = await saveSettingToServer({ theme: selected });
+    if (answer !== null && !answer.ok) {
+        showSettingsMessage(answer.message, false);
+        return;
+    }
+    showSettingsMessage("Theme updated to " + (selected === "light" ? "Light Mode" : "Dark Mode") + ".", true);
 }
 
-function toggleNotifications() {
+async function toggleNotifications() {
     let enabled = notificationsCheckbox.checked;
-    localStorage.setItem("fittrack_notifications", enabled ? "true" : "false");
 
-    settingsMessage.textContent = enabled ? "Reminders enabled." : "Reminders disabled.";
-    settingsMessage.className = "form-message success-message";
+    let answer = await saveSettingToServer({ notifications: enabled });
+    if (answer !== null && !answer.ok) {
+        showSettingsMessage(answer.message, false);
+        return;
+    }
+    showSettingsMessage(enabled ? "Reminders enabled." : "Reminders disabled.", true);
 }
 
-function logoutUser() {
-    localStorage.setItem("fittrack_logged_in", "false");
+async function saveCalorieGoal() {
+    let goal = Number(calorieGoalInput.value);
+
+    if (!calorieGoalInput.value || !Number.isInteger(goal) || goal < 500 || goal > 10000) {
+        showSettingsMessage("The calorie goal must be a whole number from 500 to 10000.", false);
+        return;
+    }
+
+    let answer = await saveSettingToServer({ dailyCalorieGoal: goal });
+    if (answer !== null && !answer.ok) {
+        showSettingsMessage(answer.message, false);
+        return;
+    }
+    showSettingsMessage("Daily calorie goal saved: " + goal + " kcal.", true);
+}
+
+profileForm.onsubmit = function () {
+    let fullName = profileNameInput.value.trim();
+    let height = Number(profileHeightInput.value);
+
+    if (fullName === "") {
+        showProfileMessage("Please enter your name.", false);
+        return false;
+    }
+    if (!profileHeightInput.value || isNaN(height) || height < 50 || height > 300) {
+        showProfileMessage("Please enter a valid height in centimeters (50 - 300).", false);
+        return false;
+    }
+
+    saveProfile(fullName, height);
+    return false;
+};
+
+async function saveProfile(fullName, height) {
+    try {
+        let response = await fetch("/api/profile", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ fullName: fullName, heightCm: height })
+        });
+
+        if (response.status === 401) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        let result = await response.json();
+        if (!response.ok) {
+            showProfileMessage(result.message, false);
+            return;
+        }
+
+        showProfileInfo(result.fullName, result.heightCm);
+        showProfileMessage("Profile updated successfully!", true);
+    } catch (error) {
+        showProfileMessage("Could not reach the server. Please try again.", false);
+    }
 }
 
 loadProfileAndSettings();

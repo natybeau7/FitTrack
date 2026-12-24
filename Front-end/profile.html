@@ -10,7 +10,7 @@
 
 <body>
     <div class="app-shell">
-        <aside class="app-sidebar">
+        <aside class="app-sidebar" id="app-sidebar" aria-label="Site navigation">
             <div class="sidebar-top">
                 <a href="index.html" class="brand-mark sidebar-brand">
                     <span class="brand-icon" aria-hidden="true">FT</span>
@@ -18,25 +18,25 @@
                 </a>
 
                 <nav class="sidebar-nav" aria-label="Member navigation">
-                    <a href="index.html"><span class="sidebar-nav-icon" aria-hidden="true">🏠</span><span>Home</span></a>
-                    <a href="dashboard.html"><span class="sidebar-nav-icon" aria-hidden="true">📊</span><span>Dashboard</span></a>
-                    <a href="workouts.html"><span class="sidebar-nav-icon" aria-hidden="true">🏋️</span><span>Workouts</span></a>
-                    <a href="progress.html"><span class="sidebar-nav-icon" aria-hidden="true">📈</span><span>Progress</span></a>
-                    <a href="bmi.html"><span class="sidebar-nav-icon" aria-hidden="true">⚖️</span><span>BMI</span></a>
-                    <a href="nutrition.html"><span class="sidebar-nav-icon" aria-hidden="true">🥗</span><span>Nutrition</span></a>
-                    <a href="profile.html" class="active" aria-current="page"><span class="sidebar-nav-icon" aria-hidden="true">👤</span><span>Profile</span></a>
+                    <a href="index.html"><span>Home</span></a>
+                    <a href="dashboard.html"><span>Dashboard</span></a>
+                    <a href="workouts.html"><span>Workouts</span></a>
+                    <a href="progress.html"><span>Progress</span></a>
+                    <a href="bmi.html"><span>BMI</span></a>
+                    <a href="nutrition.html"><span>Nutrition</span></a>
+                    <a href="profile.html" class="active" aria-current="page"><span>Profile</span></a>
                 </nav>
             </div>
 
             <div class="sidebar-footer">
-                <a href="login.html" onclick="logoutUser()"><span class="sidebar-nav-icon" aria-hidden="true">🚪</span><span>Logout</span></a>
+                <a href="login.html"><span>Logout</span></a>
             </div>
         </aside>
 
         <div class="app-main">
             <header class="app-topbar">
                 <div class="topbar-left">
-                    <button id="mobile-menu-btn" type="button" class="icon-btn mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+                    <button id="menu-btn" type="button" class="icon-btn" aria-label="Toggle navigation menu" aria-controls="app-sidebar" aria-expanded="false">☰</button>
                     <div class="topbar-title-group">
                         <h1>My Profile</h1>
                         <p class="topbar-subtitle">Manage your personal information and fitness details.</p>
@@ -48,29 +48,16 @@
                 </div>
             </header>
 
-            <div id="mobile-nav-drawer" class="mobile-nav-drawer">
-                <nav class="mobile-nav-grid" aria-label="Mobile navigation">
-                    <a href="index.html">Home</a>
-                    <a href="dashboard.html">Dashboard</a>
-                    <a href="workouts.html">Workouts</a>
-                    <a href="progress.html">Progress</a>
-                    <a href="bmi.html">BMI</a>
-                    <a href="nutrition.html">Nutrition</a>
-                    <a href="profile.html" class="active">Profile</a>
-                    <a href="login.html" onclick="logoutUser()">Logout</a>
-                </nav>
-            </div>
-
             <main class="profile-container">
                 <section class="profile-identity-card">
                     <div class="profile-avatar-group">
                         <div class="profile-avatar" aria-hidden="true">FT</div>
                         <div>
                             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                                <h2 style="border: none; margin: 0; padding: 0;">FitTrack Member</h2>
+                                <h2 id="profile-heading" style="border: none; margin: 0; padding: 0;">FitTrack Member</h2>
                                 <span class="status-badge">Active</span>
                             </div>
-                            <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">Member Since December 2026</p>
+                            <p id="profile-since-top" style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">Member Since December 2026</p>
                         </div>
                     </div>
                 </section>
@@ -95,9 +82,27 @@
 
                         <div class="profile-detail">
                             <h3>Member Since</h3>
-                            <p>December 2026</p>
+                            <p id="profile-since">December 2026</p>
                         </div>
                     </div>
+                </section>
+
+                <section class="profile-edit" id="edit-profile">
+                    <h2>Edit Profile</h2>
+                    <form class="meal-form" id="profile-form" novalidate>
+                        <div class="form-field" style="margin-bottom: 0;">
+                            <label for="edit-name">Full Name</label>
+                            <input type="text" id="edit-name" maxlength="100" placeholder="Your full name">
+                        </div>
+
+                        <div class="form-field" style="margin-bottom: 0;">
+                            <label for="edit-height">Height (cm)</label>
+                            <input type="number" id="edit-height" step="0.1" placeholder="e.g. 175">
+                        </div>
+
+                        <button type="submit">Save Profile</button>
+                        <p id="profile-message" class="form-message"></p>
+                    </form>
                 </section>
 
                 <section class="fitness-info">
@@ -168,6 +173,18 @@
 
                         <div class="setting-card">
                             <div class="setting-info">
+                                <h3>Daily Calorie Goal</h3>
+                                <p>Your daily target on the Nutrition page (kcal).</p>
+                            </div>
+
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="number" id="calorie-goal" min="500" max="10000" style="width: 110px;">
+                                <button type="button" class="setting-button" onclick="saveCalorieGoal()">Save</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <div class="setting-info">
                                 <h3>Account Security</h3>
                                 <p>Manage your account password.</p>
                             </div>
@@ -190,9 +207,9 @@
                 <section class="profile-actions">
                     <h2>Account Settings</h2>
                     <div class="profile-buttons">
-                        <a href="#">Edit Profile</a>
+                        <a href="#edit-profile">Edit Profile</a>
                         <a href="#">Change Password</a>
-                        <a href="login.html" onclick="logoutUser()">Logout</a>
+                        <a href="login.html">Logout</a>
                     </div>
                 </section>
 

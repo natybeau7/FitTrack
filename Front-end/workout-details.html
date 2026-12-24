@@ -10,7 +10,7 @@
 
 <body>
     <div class="app-shell">
-        <aside class="app-sidebar">
+        <aside class="app-sidebar" id="app-sidebar" aria-label="Site navigation">
             <div class="sidebar-top">
                 <a href="index.html" class="brand-mark sidebar-brand">
                     <span class="brand-icon" aria-hidden="true">FT</span>
@@ -18,25 +18,25 @@
                 </a>
 
                 <nav class="sidebar-nav" aria-label="Member navigation">
-                    <a href="index.html"><span class="sidebar-nav-icon" aria-hidden="true">🏠</span><span>Home</span></a>
-                    <a href="dashboard.html"><span class="sidebar-nav-icon" aria-hidden="true">📊</span><span>Dashboard</span></a>
-                    <a href="workouts.html" class="active" aria-current="page"><span class="sidebar-nav-icon" aria-hidden="true">🏋️</span><span>Workouts</span></a>
-                    <a href="progress.html"><span class="sidebar-nav-icon" aria-hidden="true">📈</span><span>Progress</span></a>
-                    <a href="bmi.html"><span class="sidebar-nav-icon" aria-hidden="true">⚖️</span><span>BMI</span></a>
-                    <a href="nutrition.html"><span class="sidebar-nav-icon" aria-hidden="true">🥗</span><span>Nutrition</span></a>
-                    <a href="profile.html"><span class="sidebar-nav-icon" aria-hidden="true">👤</span><span>Profile</span></a>
+                    <a href="index.html"><span>Home</span></a>
+                    <a href="dashboard.html"><span>Dashboard</span></a>
+                    <a href="workouts.html" class="active" aria-current="page"><span>Workouts</span></a>
+                    <a href="progress.html"><span>Progress</span></a>
+                    <a href="bmi.html"><span>BMI</span></a>
+                    <a href="nutrition.html"><span>Nutrition</span></a>
+                    <a href="profile.html"><span>Profile</span></a>
                 </nav>
             </div>
 
             <div class="sidebar-footer">
-                <a href="login.html"><span class="sidebar-nav-icon" aria-hidden="true">🚪</span><span>Logout</span></a>
+                <a href="login.html"><span>Logout</span></a>
             </div>
         </aside>
 
         <div class="app-main">
             <header class="app-topbar">
                 <div class="topbar-left">
-                    <button id="mobile-menu-btn" type="button" class="icon-btn mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+                    <button id="menu-btn" type="button" class="icon-btn" aria-label="Toggle navigation menu" aria-controls="app-sidebar" aria-expanded="false">☰</button>
                     <div class="topbar-title-group">
                         <h1>Workout Details</h1>
                         <p class="topbar-subtitle">Follow the exercises below and log completion when done.</p>
@@ -49,19 +49,6 @@
                 </div>
             </header>
 
-            <div id="mobile-nav-drawer" class="mobile-nav-drawer">
-                <nav class="mobile-nav-grid" aria-label="Mobile navigation">
-                    <a href="index.html">Home</a>
-                    <a href="dashboard.html">Dashboard</a>
-                    <a href="workouts.html" class="active">Workouts</a>
-                    <a href="progress.html">Progress</a>
-                    <a href="bmi.html">BMI</a>
-                    <a href="nutrition.html">Nutrition</a>
-                    <a href="profile.html">Profile</a>
-                    <a href="login.html">Logout</a>
-                </nav>
-            </div>
-
             <main class="workout-details-container" id="beginner">
                 <section class="workout-details-header">
                     <div>
@@ -72,7 +59,7 @@
                 </section>
 
                 <section>
-                    <h2 style="font-size: 18px; margin-bottom: 14px;">Workout Schedule</h2>
+                    <h2 class="section-title">Workout Schedule</h2>
                     <div class="exercise-list" id="exercise-list">
                         <div class="exercise-card">
                             <h3>Push-ups</h3>

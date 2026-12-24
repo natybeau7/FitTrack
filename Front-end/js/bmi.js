@@ -6,18 +6,60 @@ const bmiValue = document.getElementById("bmi-value");
 const bmiCategory = document.getElementById("bmi-category");
 const bmiMessage = document.getElementById("bmi-message");
 
-function loadSavedBMI() {
-    let saved = localStorage.getItem("fittrack_bmi");
-    if (saved) {
-        let data = JSON.parse(saved);
-        bmiValue.textContent = data.value;
-        bmiCategory.textContent = data.category;
-        if (data.height) {
-            heightInput.value = data.height;
+function showBmiMessage(text, isSuccess) {
+    bmiMessage.textContent = text;
+    bmiMessage.className = "form-message " + (isSuccess ? "success-message" : "error-message");
+}
+
+// Fills the form with the saved height and the latest weight, and shows the BMI
+async function loadSavedBMI() {
+    try {
+        let response = await fetch("/api/bmi");
+        if (response.status === 401) {
+            window.location.href = "login.html";
+            return;
         }
-        if (data.weight) {
-            weightInput.value = data.weight;
+        let data = await response.json();
+
+        heightInput.value = data.heightCm;
+
+        if (data.bmi !== null) {
+            weightInput.value = data.weightKg;
+            bmiValue.textContent = data.bmi.toFixed(1);
+            bmiCategory.textContent = data.category;
+            showBmiMessage("Calculated from your saved height and latest recorded weight.", true);
+        } else {
+            bmiCategory.textContent = "Enter your weight (or record one on the Progress page) to calculate BMI.";
         }
+    } catch (error) {
+        showBmiMessage("Could not load your saved measurements.", false);
+    }
+}
+
+async function calculateBmi(height, weight) {
+    try {
+        let response = await fetch("/api/bmi", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ height: height, weight: weight })
+        });
+
+        if (response.status === 401) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        let result = await response.json();
+        if (!response.ok) {
+            showBmiMessage(result.message, false);
+            return;
+        }
+
+        bmiValue.textContent = result.bmi.toFixed(1);
+        bmiCategory.textContent = result.category;
+        showBmiMessage("BMI calculated.", true);
+    } catch (error) {
+        showBmiMessage("Could not reach the server. Please try again.", false);
     }
 }
 
@@ -25,58 +67,22 @@ bmiForm.onsubmit = function () {
     const height = Number(heightInput.value);
     const weight = Number(weightInput.value);
 
-    bmiMessage.className = "form-message";
-
     if (!heightInput.value || !weightInput.value) {
-        bmiMessage.textContent = "Please enter both height and weight.";
-        bmiMessage.classList.add("error-message");
+        showBmiMessage("Please enter both height and weight.", false);
         return false;
     }
 
     if (isNaN(height) || isNaN(weight) || height <= 0 || weight <= 0) {
-        bmiMessage.textContent = "Height and weight must be positive numbers.";
-        bmiMessage.classList.add("error-message");
+        showBmiMessage("Height and weight must be positive numbers.", false);
         return false;
     }
 
     if (height < 50 || height > 300) {
-        bmiMessage.textContent = "Please enter a valid height in centimeters (50 - 300 cm).";
-        bmiMessage.classList.add("error-message");
+        showBmiMessage("Please enter a valid height in centimeters (50 - 300 cm).", false);
         return false;
     }
 
-    const heightInMeters = height / 100;
-    const bmi = weight / (heightInMeters * heightInMeters);
-    const roundedBMI = bmi.toFixed(1);
-
-    let category = "";
-    if (bmi < 18.5) {
-        category = "Underweight";
-    } else if (bmi < 25) {
-        category = "Normal weight";
-    } else if (bmi < 30) {
-        category = "Overweight";
-    } else {
-        category = "Obesity";
-    }
-
-    bmiValue.textContent = roundedBMI;
-    bmiCategory.textContent = category;
-    bmiMessage.textContent = "BMI calculated and saved.";
-    bmiMessage.classList.add("success-message");
-
-    let bmiData = {
-        value: roundedBMI,
-        category: category,
-        height: height,
-        weight: weight
-    };
-    localStorage.setItem("fittrack_bmi", JSON.stringify(bmiData));
-
-    if (typeof addRecentActivity === "function") {
-        addRecentActivity("Calculated BMI", "BMI: " + roundedBMI + " (" + category + ")");
-    }
-
+    calculateBmi(height, weight);
     return false;
 };
 

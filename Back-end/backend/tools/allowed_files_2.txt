@@ -1,0 +1,4 @@
+backend/controllers/workoutController.js
+backend/routes/workoutRoutes.js
+backend/services/exerciseService.js
+backend/tests/smoke_workouts.js

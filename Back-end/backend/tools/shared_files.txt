@@ -1,0 +1,7 @@
+backend/server.js
+backend/config/database.js
+backend/services/cache.js
+backend/package.json
+backend/package-lock.json
+backend/.env.example
+backend/.gitignore

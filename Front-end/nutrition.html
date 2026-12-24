@@ -10,7 +10,7 @@
 
 <body>
     <div class="app-shell">
-        <aside class="app-sidebar">
+        <aside class="app-sidebar" id="app-sidebar" aria-label="Site navigation">
             <div class="sidebar-top">
                 <a href="index.html" class="brand-mark sidebar-brand">
                     <span class="brand-icon" aria-hidden="true">FT</span>
@@ -18,25 +18,25 @@
                 </a>
 
                 <nav class="sidebar-nav" aria-label="Member navigation">
-                    <a href="index.html"><span class="sidebar-nav-icon" aria-hidden="true">🏠</span><span>Home</span></a>
-                    <a href="dashboard.html"><span class="sidebar-nav-icon" aria-hidden="true">📊</span><span>Dashboard</span></a>
-                    <a href="workouts.html"><span class="sidebar-nav-icon" aria-hidden="true">🏋️</span><span>Workouts</span></a>
-                    <a href="progress.html"><span class="sidebar-nav-icon" aria-hidden="true">📈</span><span>Progress</span></a>
-                    <a href="bmi.html"><span class="sidebar-nav-icon" aria-hidden="true">⚖️</span><span>BMI</span></a>
-                    <a href="nutrition.html" class="active" aria-current="page"><span class="sidebar-nav-icon" aria-hidden="true">🥗</span><span>Nutrition</span></a>
-                    <a href="profile.html"><span class="sidebar-nav-icon" aria-hidden="true">👤</span><span>Profile</span></a>
+                    <a href="index.html"><span>Home</span></a>
+                    <a href="dashboard.html"><span>Dashboard</span></a>
+                    <a href="workouts.html"><span>Workouts</span></a>
+                    <a href="progress.html"><span>Progress</span></a>
+                    <a href="bmi.html"><span>BMI</span></a>
+                    <a href="nutrition.html" class="active" aria-current="page"><span>Nutrition</span></a>
+                    <a href="profile.html"><span>Profile</span></a>
                 </nav>
             </div>
 
             <div class="sidebar-footer">
-                <a href="login.html"><span class="sidebar-nav-icon" aria-hidden="true">🚪</span><span>Logout</span></a>
+                <a href="login.html"><span>Logout</span></a>
             </div>
         </aside>
 
         <div class="app-main">
             <header class="app-topbar">
                 <div class="topbar-left">
-                    <button id="mobile-menu-btn" type="button" class="icon-btn mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+                    <button id="menu-btn" type="button" class="icon-btn" aria-label="Toggle navigation menu" aria-controls="app-sidebar" aria-expanded="false">☰</button>
                     <div class="topbar-title-group">
                         <h1>Nutrition Tracking</h1>
                         <p class="topbar-subtitle">Track your daily meals and manage your calorie intake.</p>
@@ -48,22 +48,13 @@
                 </div>
             </header>
 
-            <div id="mobile-nav-drawer" class="mobile-nav-drawer">
-                <nav class="mobile-nav-grid" aria-label="Mobile navigation">
-                    <a href="index.html">Home</a>
-                    <a href="dashboard.html">Dashboard</a>
-                    <a href="workouts.html">Workouts</a>
-                    <a href="progress.html">Progress</a>
-                    <a href="bmi.html">BMI</a>
-                    <a href="nutrition.html" class="active">Nutrition</a>
-                    <a href="profile.html">Profile</a>
-                    <a href="login.html">Logout</a>
-                </nav>
-            </div>
-
             <main class="nutrition-container">
+                <div class="profile-buttons">
+                    <a href="add-meal.html">+ Add Meal</a>
+                </div>
+
                 <section class="daily-summary">
-                    <h2 style="font-size: 18px; margin-bottom: 14px;">Daily Nutrition Summary</h2>
+                    <h2 class="section-title">Daily Nutrition Summary</h2>
                     <div class="nutrition-cards">
                         <div class="nutrition-card">
                             <h3>Daily Calories</h3>
@@ -79,60 +70,39 @@
                         </div>
                     </div>
 
-                    <div class="panel-card" style="margin-top: 16px; padding: 16px 20px;">
+                    <div class="panel-card summary-progress">
                         <div class="panel-card-header">
-                            <span style="font-size: 13px; font-weight: 600; color: var(--text-secondary);">Daily Goal Progress</span>
+                            <span class="card-note">Daily Goal Progress</span>
                             <span id="calorie-percent-label" class="mono-tag" style="color: var(--text-accent);">0% of 2000 kcal</span>
                         </div>
                         <div class="calorie-progress-track">
                             <div id="calorie-progress-fill" class="calorie-progress-fill"></div>
                         </div>
                     </div>
+
+                    <div class="panel-card summary-progress">
+                        <div class="panel-card-header">
+                            <span class="card-note">Macronutrients Today</span>
+                            <span class="card-note">Share of calories</span>
+                        </div>
+                        <div class="macro-row" id="macro-row"></div>
+                        <p class="card-note" id="macro-note"></p>
+                    </div>
                 </section>
 
-                <div class="nutrition-grid">
-                    <section class="meal-form-section">
-                        <form class="meal-form" id="meal-form" novalidate>
-                            <h2>Record Your Meal</h2>
-
-                            <div class="form-field" style="margin-bottom: 0;">
-                                <label for="meal-name">Meal Name</label>
-                                <input type="text" id="meal-name" placeholder="e.g. Chicken and Rice" required>
-                            </div>
-
-                            <div class="form-field" style="margin-bottom: 0;">
-                                <label for="meal-type">Meal Type</label>
-                                <select id="meal-type" required>
-                                    <option value="">Select meal type</option>
-                                    <option value="breakfast">Breakfast</option>
-                                    <option value="lunch">Lunch</option>
-                                    <option value="dinner">Dinner</option>
-                                    <option value="snack">Snack</option>
-                                </select>
-                            </div>
-
-                            <div class="form-field" style="margin-bottom: 0;">
-                                <label for="calories">Calories (kcal)</label>
-                                <input type="number" id="calories" placeholder="Enter calories" min="1" required>
-                            </div>
-
-                            <button type="submit">Add Meal</button>
-                            <p id="meal-message" class="form-message"></p>
-                        </form>
-                    </section>
-
-                    <section class="meal-history">
-                        <h2>Today's Meals</h2>
-                        <div id="meal-list">
-                            <div class="meal-card">
-                                <div>
-                                    <h3>No meals yet</h3>
-                                    <p>Add your first meal above to start tracking.</p>
-                                </div>
-                            </div>
+                <section class="meal-history">
+                    <h2>Today's Meals</h2>
+                    <p id="meal-message" class="form-message"></p>
+                    <div id="meal-list">
+                        <div class="empty-state">
+                            <h3>No meals yet</h3>
+                            <p>Press Add Meal to start tracking.</p>
                         </div>
-                    </section>
-                </div>
+                    </div>
+
+                    <h2 class="section-title">Previous Days</h2>
+                    <div id="meal-history-list"></div>
+                </section>
 
                 <div class="profile-back">
                     <a href="dashboard.html">

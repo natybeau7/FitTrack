@@ -1,0 +1,7 @@
+backend/controllers/progressController.js
+backend/controllers/profileController.js
+backend/controllers/dashboardController.js
+backend/routes/progressRoutes.js
+backend/routes/profileRoutes.js
+backend/routes/dashboardRoutes.js
+backend/tests/smoke_progress_dashboard.js

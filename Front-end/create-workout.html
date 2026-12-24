@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Workout Plan | FitTrack</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="app-sidebar" id="app-sidebar" aria-label="Site navigation">
+            <div class="sidebar-top">
+                <a href="index.html" class="brand-mark sidebar-brand">
+                    <span class="brand-icon" aria-hidden="true">FT</span>
+                    <span class="brand-text">FitTrack</span>
+                </a>
+
+                <nav class="sidebar-nav" aria-label="Member navigation">
+                    <a href="index.html"><span>Home</span></a>
+                    <a href="dashboard.html"><span>Dashboard</span></a>
+                    <a href="workouts.html" class="active" aria-current="page"><span>Workouts</span></a>
+                    <a href="progress.html"><span>Progress</span></a>
+                    <a href="bmi.html"><span>BMI</span></a>
+                    <a href="nutrition.html"><span>Nutrition</span></a>
+                    <a href="profile.html"><span>Profile</span></a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <a href="login.html"><span>Logout</span></a>
+            </div>
+        </aside>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button id="menu-btn" type="button" class="icon-btn" aria-label="Toggle navigation menu" aria-controls="app-sidebar" aria-expanded="false">☰</button>
+                    <div class="topbar-title-group">
+                        <h1>Create Workout Plan</h1>
+                        <p class="topbar-subtitle">Build your own plan by adding the exercises you want.</p>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme">☀️</button>
+                </div>
+            </header>
+
+            <main class="workout-container">
+                <div class="nutrition-grid">
+                    <section class="meal-form-section">
+                        <form class="meal-form" id="plan-form" novalidate>
+                            <h2>Plan Details</h2>
+
+                            <div class="form-field">
+                                <label for="plan-name">Plan Name</label>
+                                <input type="text" id="plan-name" maxlength="100" placeholder="e.g. My Leg Day">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="plan-description">Description (optional)</label>
+                                <input type="text" id="plan-description" maxlength="255" placeholder="What is this plan for?">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="plan-days">Days Per Week</label>
+                                <input type="number" id="plan-days" min="1" max="7" value="3">
+                            </div>
+
+                            <h2 class="form-subheading">Find Exercises</h2>
+
+                            <div class="form-field">
+                                <label for="exercise-search">Search Exercises</label>
+                                <input type="text" id="exercise-search" maxlength="50" placeholder="e.g. squat">
+                            </div>
+                            <button type="button" class="btn-secondary" id="exercise-search-btn">Search</button>
+                            <p id="search-message" class="form-message"></p>
+                            <div id="search-results" class="result-list"></div>
+                            <p class="card-note source-note">Exercise data: <a href="https://work-out-db.com" target="_blank" rel="noopener">WorkoutDB</a> and <a href="https://wger.de" target="_blank" rel="noopener">wger</a>.</p>
+
+                            <div class="form-field">
+                                <label for="manual-name">Or Add Your Own Exercise</label>
+                                <input type="text" id="manual-name" maxlength="100" placeholder="e.g. Wall Sit">
+                            </div>
+                            <button type="button" class="btn-secondary" id="manual-add-btn">Add My Exercise</button>
+                        </form>
+                    </section>
+
+                    <section class="meal-history">
+                        <h2>Exercises In Your New Plan</h2>
+                        <div id="plan-exercise-list" class="result-list"></div>
+
+                        <button type="submit" form="plan-form" id="save-plan-btn">Save Workout Plan</button>
+                        <p id="plan-message" class="form-message"></p>
+                    </section>
+                </div>
+
+                <div class="profile-back">
+                    <a href="workouts.html">
+                        <span>&larr;</span>
+                        Back to Workouts
+                    </a>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/create-workout.js"></script>
+</body>
+
+</html>
