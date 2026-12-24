@@ -1,0 +1,128 @@
+const bcrypt = require("bcrypt");
+const database = require("../config/database");
+
+function isValidEmail(email) {
+    return email.indexOf("@") > 0 && email.indexOf(".", email.indexOf("@")) > 0;
+}
+
+async function register(req, res) {
+    try {
+        const fullName = String(req.body.fullname || "").trim();
+        const email = String(req.body.email || "").trim().toLowerCase();
+        const height = Number(req.body.height);
+        const password = String(req.body.password || "");
+
+        if (fullName === "" || email === "" || password === "") {
+            return res.status(400).json({ message: "Please fill in all required fields." });
+        }
+        if (fullName.length > 100 || email.length > 150) {
+            return res.status(400).json({ message: "Name or email is too long." });
+        }
+        if (!isValidEmail(email)) {
+            return res.status(400).json({ message: "Please enter a valid email address." });
+        }
+        if (isNaN(height) || height < 50 || height > 300) {
+            return res.status(400).json({ message: "Please enter a valid height in centimeters (50 - 300)." });
+        }
+        if (password.length < 8) {
+            return res.status(400).json({ message: "Password must be at least 8 characters long." });
+        }
+        if (password.length > 72) {
+            return res.status(400).json({ message: "Password must be 72 characters or fewer." });
+        }
+
+        const db = database.getPool();
+
+        const [existing] = await db.query("SELECT id FROM users WHERE email = ?", [email]);
+        if (existing.length > 0) {
+            return res.status(409).json({ message: "An account with this email already exists." });
+        }
+
+        const passwordHash = await bcrypt.hash(password, 10);
+
+        const [result] = await db.query(
+            "INSERT INTO users (full_name, email, password_hash, height_cm) VALUES (?, ?, ?, ?)",
+            [fullName, email, passwordHash, height]
+        );
+
+        // Every new user gets a row of default settings
+        await db.query("INSERT INTO user_settings (user_id) VALUES (?)", [result.insertId]);
+
+        res.status(201).json({ message: "Account created successfully!" });
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ message: "Something went wrong. Please try again." });
+    }
+}
+
+async function login(req, res) {
+    try {
+        const email = String(req.body.email || "").trim().toLowerCase();
+        const password = String(req.body.password || "");
+
+        if (email === "" || password === "") {
+            return res.status(400).json({ message: "Please enter both email and password." });
+        }
+
+        const db = database.getPool();
+        const [users] = await db.query("SELECT id, password_hash FROM users WHERE email = ?", [email]);
+
+        // The same message is used for a wrong email and a wrong password
+        if (users.length === 0) {
+            return res.status(401).json({ message: "Incorrect email or password." });
+        }
+
+        const passwordIsCorrect = await bcrypt.compare(password, users[0].password_hash);
+        if (!passwordIsCorrect) {
+            return res.status(401).json({ message: "Incorrect email or password." });
+        }
+
+        // A new session id is created at login for safety
+        const userId = users[0].id;
+        req.session.regenerate(function (error) {
+            if (error) {
+                console.log(error);
+                return res.status(500).json({ message: "Something went wrong. Please try again." });
+            }
+            req.session.userId = userId;
+            res.json({ message: "Login successful!" });
+        });
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ message: "Something went wrong. Please try again." });
+    }
+}
+
+function logout(req, res) {
+    req.session.destroy(function () {
+        res.clearCookie("connect.sid");
+        res.json({ message: "Logged out." });
+    });
+}
+
+// Returns the logged-in user's basic information
+async function getCurrentUser(req, res) {
+    try {
+        const db = database.getPool();
+        const [users] = await db.query(
+            "SELECT id, full_name, email, height_cm FROM users WHERE id = ?",
+            [req.session.userId]
+        );
+
+        if (users.length === 0) {
+            return res.status(401).json({ message: "Please log in first." });
+        }
+
+        res.json({
+            id: users[0].id,
+            fullName: users[0].full_name,
+            email: users[0].email,
+            heightCm: Number(users[0].height_cm)
+        });
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ message: "Something went wrong. Please try again." });
+    }
+}
+
+module.exports = { register, login, logout, getCurrentUser };
