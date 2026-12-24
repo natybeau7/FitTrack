@@ -39,11 +39,18 @@ app.disable("x-powered-by");
 
 app.use(express.json());
 
+// On the hosting site (NODE_ENV=production) the server sits behind a proxy that handles https.
+// "trust proxy" lets Express see the original https request, so the secure cookie works.
+const isProduction = process.env.NODE_ENV === "production";
+if (isProduction) {
+    app.set("trust proxy", 1);
+}
+
 app.use(session({
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
-    cookie: { httpOnly: true, sameSite: "lax" }
+    cookie: { httpOnly: true, sameSite: "lax", secure: isProduction ? "auto" : false }
 }));
 
 // Only these folders are public. The backend folder and .git are never served.
