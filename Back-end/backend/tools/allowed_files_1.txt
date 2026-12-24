@@ -1,0 +1,4 @@
+backend/controllers/authController.js
+backend/routes/authRoutes.js
+backend/middleware/authMiddleware.js
+backend/tests/smoke_auth.js

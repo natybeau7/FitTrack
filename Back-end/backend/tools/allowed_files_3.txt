@@ -1,0 +1,4 @@
+backend/controllers/nutritionController.js
+backend/routes/nutritionRoutes.js
+backend/services/nutritionService.js
+backend/tests/smoke_nutrition.js
