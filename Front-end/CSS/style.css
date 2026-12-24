@@ -180,6 +180,7 @@ button[type="submit"],
     justify-content: center;
     width: 40px;
     height: 40px;
+    flex-shrink: 0;
     padding: 0;
     background-color: var(--bg-card);
     color: var(--text-primary);
@@ -808,6 +809,7 @@ body.light-mode .auth-visual {
 
 .auth-panel-top {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
@@ -815,8 +817,9 @@ body.light-mode .auth-visual {
 
 .auth-panel-links {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 14px;
+    gap: 10px 14px;
     font-size: 13px;
     font-weight: 600;
     color: var(--text-secondary);
@@ -891,18 +894,48 @@ body.light-mode .auth-visual {
     background-color: var(--bg-surface);
 }
 
+/* The sidebar is a drawer: hidden by default, it slides in from the left below the topbar */
 .app-sidebar {
-    width: 256px;
-    flex-shrink: 0;
-    position: sticky;
-    top: 0;
-    height: 100vh;
+    position: fixed;
+    top: var(--topbar-height, 73px);
+    left: 0;
+    z-index: 40;
+    width: min(280px, 85vw);
+    height: calc(100vh - var(--topbar-height, 73px));
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     padding: 20px 14px;
     background-color: var(--bg-surface-low);
     border-right: 1px solid var(--border-color);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 250ms ease, visibility 0s linear 250ms;
+}
+
+.app-sidebar.open {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 250ms ease, visibility 0s;
+}
+
+.nav-overlay {
+    position: fixed;
+    top: var(--topbar-height, 73px);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    background-color: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 250ms ease;
+}
+
+.nav-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .sidebar-top {
@@ -939,13 +972,6 @@ body.light-mode .auth-visual {
     color: var(--on-accent);
 }
 
-.sidebar-nav-icon {
-    width: 20px;
-    text-align: center;
-    font-size: 15px;
-    flex-shrink: 0;
-}
-
 .sidebar-footer {
     padding-top: 14px;
     border-top: 1px solid var(--border-color);
@@ -974,7 +1000,7 @@ body.light-mode .auth-visual {
 .app-topbar {
     position: sticky;
     top: 0;
-    z-index: 20;
+    z-index: 50;
     background-color: var(--bg-surface);
     border-bottom: 1px solid var(--border-color);
     padding: 14px 28px;
@@ -1013,44 +1039,6 @@ body.light-mode .auth-visual {
     align-items: center;
     gap: 10px;
     flex-shrink: 0;
-}
-
-.mobile-menu-btn {
-    display: none;
-}
-
-.mobile-nav-drawer {
-    display: none;
-    background-color: var(--bg-surface-low);
-    border-bottom: 1px solid var(--border-color);
-    padding: 12px 16px;
-}
-
-.mobile-nav-drawer.open {
-    display: block;
-}
-
-.mobile-nav-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-}
-
-.mobile-nav-grid a {
-    padding: 10px 12px;
-    border-radius: var(--radius-sm);
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-}
-
-.mobile-nav-grid a.active {
-    background-color: var(--accent);
-    color: var(--on-accent);
-    border-color: transparent;
 }
 
 /* Main Workspace Containers */
@@ -1102,16 +1090,8 @@ body.light-mode .auth-visual {
     border: 1px solid var(--border-color);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 12px;
+    gap: 6px;
     transition: border-color var(--transition-fast), transform var(--transition-fast);
-}
-
-.kpi-card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
 }
 
 .dashboard-card h3 {
@@ -1119,12 +1099,6 @@ body.light-mode .auth-visual {
     font-family: 'Inter', sans-serif;
     font-size: 13px;
     font-weight: 600;
-}
-
-.kpi-icon {
-    color: var(--text-accent);
-    font-size: 14px;
-    font-weight: 700;
 }
 
 .dashboard-card p {
@@ -1176,8 +1150,16 @@ body.light-mode .auth-visual {
     border-radius: var(--radius-md);
     border: 1px solid var(--border-color);
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 16px;
+}
+
+#recent-activity-list {
+    display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 10px;
 }
 
 .activity-card h3 {
@@ -1300,8 +1282,28 @@ body.light-mode .auth-visual {
     gap: 8px;
 }
 
+.exercise-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.exercise-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: var(--radius-full);
+    background-color: var(--accent-soft);
+    color: var(--accent-soft-text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
 .exercise-card h3 {
-    color: var(--text-accent);
+    color: var(--text-primary);
     font-size: 17px;
 }
 
@@ -1652,6 +1654,43 @@ body.light-mode .auth-visual {
     color: var(--text-primary);
 }
 
+.meal-form .form-field {
+    margin-bottom: 0;
+}
+
+.meal-form .form-message {
+    margin-top: 0;
+}
+
+.meal-form .form-subheading {
+    margin-top: 8px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.meal-form .btn-secondary {
+    width: 100%;
+}
+
+.selected-food {
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-md);
+}
+
+.selected-food-name {
+    color: var(--text-accent);
+    font-weight: 600;
+}
+
+.source-note {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
 .meal-form button[type="submit"] {
     width: 100%;
     margin-top: 6px;
@@ -1698,6 +1737,62 @@ body.light-mode .auth-visual {
 .meal-card p {
     color: var(--text-secondary);
     font-size: 14px;
+}
+
+.meal-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.meal-name {
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.meal-side {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.meal-kcal {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+#meal-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.section-title {
+    font-size: 18px;
+    margin-bottom: 14px;
+}
+
+.meal-history .section-title {
+    margin: 10px 0 0;
+}
+
+.summary-progress {
+    margin-top: 16px;
+    padding: 16px 20px;
+}
+
+.macro-item .calorie-progress-track {
+    height: 8px;
+    margin-top: 6px;
+}
+
+.meal-history .form-message:empty,
+.meal-form .form-message:empty {
+    display: none;
 }
 
 .delete-meal-btn {
@@ -1927,7 +2022,8 @@ body.light-mode .auth-visual {
     .progress-card:hover,
     .nutrition-card:hover,
     .profile-detail:hover,
-    .setting-card:hover {
+    .setting-card:hover,
+    .result-card:hover {
         border-color: var(--text-accent);
         transform: translateY(-2px);
     }
@@ -1940,17 +2036,227 @@ body.light-mode .auth-visual {
 }
 
 /* ==========================================================================
+   Shared components used on several pages
+   ========================================================================== */
+
+/* An empty message line takes no space */
+.dashboard-container .form-message:empty,
+.panel-card .form-message:empty {
+    display: none;
+}
+
+/* Small grey text under a value or inside a panel */
+.card-note {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.panel-link {
+    color: var(--text-accent);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.activity-time {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* Welcome box at the top of the dashboard */
+.dashboard-hero {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px 28px;
+    border-left: 4px solid var(--accent);
+}
+
+.dashboard-hero h2 {
+    font-size: 26px;
+    margin: 4px 0;
+}
+
+.dashboard-hero p {
+    color: var(--text-secondary);
+}
+
+.dashboard-hero .hero-date {
+    color: var(--text-accent);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* Protein, carbs and fat boxes */
+.macro-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.macro-item {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.macro-name {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.macro-value {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Message shown when a list has nothing in it yet */
+.empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    border: 1px dashed var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.empty-state h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* Small turning circle shown while something loads */
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+    vertical-align: -3px;
+    border: 2px solid var(--border-color);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* A search result (food or exercise) */
+.result-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.result-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: border-color var(--transition-fast);
+}
+
+.result-thumb {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface-low);
+}
+
+.result-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.result-text > .chip {
+    align-self: flex-start;
+}
+
+.result-title {
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.result-meta {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.result-card .delete-meal-btn {
+    flex-shrink: 0;
+}
+
+/* The sets and repetitions boxes in the new workout plan */
+.plan-exercise input.sets-box {
+    width: 64px;
+}
+
+.plan-exercise input.reps-box {
+    width: 150px;
+}
+
+/* Little rounded labels such as "USDA" or "Protein 12 g" */
+.chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.chip {
+    background-color: var(--bg-card-hover);
+    color: var(--text-secondary);
+    border-radius: var(--radius-full);
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.chip.accent {
+    background-color: var(--accent-soft);
+    color: var(--accent-soft-text);
+}
+
+/* Keyboard users can see where they are */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ==========================================================================
    Responsive Breakpoints (Tablet <= 960px, Mobile <= 640px)
    ========================================================================== */
 @media (max-width: 960px) {
-    .app-sidebar {
-        display: none;
-    }
-
-    .mobile-menu-btn {
-        display: inline-flex;
-    }
-
     .hero-grid,
     .about-grid,
     .auth-split,
@@ -1959,6 +2265,11 @@ body.light-mode .auth-visual {
     .bmi-grid,
     .nutrition-grid {
         grid-template-columns: 1fr;
+    }
+
+    /* minmax(0, 1fr) lets the column shrink, so long content cannot push the page wider than the screen */
+    .auth-split {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .auth-visual {
@@ -2038,6 +2349,42 @@ body.light-mode .auth-visual {
 
     .dashboard-card p {
         font-size: 20px;
+    }
+
+    .nutrition-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+    }
+
+    .nutrition-card p {
+        font-size: 20px;
+    }
+
+    .plan-exercise {
+        flex-wrap: wrap;
+    }
+
+    .plan-exercise .result-text {
+        flex-basis: 100%;
+    }
+
+    .plan-exercise input.reps-box {
+        flex: 1;
+        width: auto;
+    }
+
+    .dashboard-hero {
+        padding: 20px;
+    }
+
+    .dashboard-hero h2 {
+        font-size: 22px;
+    }
+
+    .dashboard-hero .btn {
+        width: 100%;
     }
 
     .auth-panel {

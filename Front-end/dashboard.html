@@ -10,7 +10,7 @@
 
 <body>
     <div class="app-shell">
-        <aside class="app-sidebar">
+        <aside class="app-sidebar" id="app-sidebar" aria-label="Site navigation">
             <div class="sidebar-top">
                 <a href="index.html" class="brand-mark sidebar-brand">
                     <span class="brand-icon" aria-hidden="true">FT</span>
@@ -18,98 +18,108 @@
                 </a>
 
                 <nav class="sidebar-nav" aria-label="Member navigation">
-                    <a href="index.html"><span class="sidebar-nav-icon" aria-hidden="true">🏠</span><span>Home</span></a>
-                    <a href="dashboard.html" class="active" aria-current="page"><span class="sidebar-nav-icon" aria-hidden="true">📊</span><span>Dashboard</span></a>
-                    <a href="workouts.html"><span class="sidebar-nav-icon" aria-hidden="true">🏋️</span><span>Workouts</span></a>
-                    <a href="progress.html"><span class="sidebar-nav-icon" aria-hidden="true">📈</span><span>Progress</span></a>
-                    <a href="bmi.html"><span class="sidebar-nav-icon" aria-hidden="true">⚖️</span><span>BMI</span></a>
-                    <a href="nutrition.html"><span class="sidebar-nav-icon" aria-hidden="true">🥗</span><span>Nutrition</span></a>
-                    <a href="profile.html"><span class="sidebar-nav-icon" aria-hidden="true">👤</span><span>Profile</span></a>
+                    <a href="index.html"><span>Home</span></a>
+                    <a href="dashboard.html" class="active" aria-current="page"><span>Dashboard</span></a>
+                    <a href="workouts.html"><span>Workouts</span></a>
+                    <a href="progress.html"><span>Progress</span></a>
+                    <a href="bmi.html"><span>BMI</span></a>
+                    <a href="nutrition.html"><span>Nutrition</span></a>
+                    <a href="profile.html"><span>Profile</span></a>
                 </nav>
             </div>
 
             <div class="sidebar-footer">
-                <a href="login.html"><span class="sidebar-nav-icon" aria-hidden="true">🚪</span><span>Logout</span></a>
+                <a href="login.html"><span>Logout</span></a>
             </div>
         </aside>
 
         <div class="app-main">
             <header class="app-topbar">
                 <div class="topbar-left">
-                    <button id="mobile-menu-btn" type="button" class="icon-btn mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+                    <button id="menu-btn" type="button" class="icon-btn" aria-label="Toggle navigation menu" aria-controls="app-sidebar" aria-expanded="false">☰</button>
                     <div class="topbar-title-group">
-                        <h1 id="dash-welcome">Welcome to FitTrack</h1>
-                        <p class="topbar-subtitle">Track your fitness journey and stay consistent.</p>
+                        <h1 id="dash-welcome">Dashboard</h1>
+                        <p class="topbar-subtitle">Your fitness status at a glance.</p>
                     </div>
                 </div>
 
                 <div class="topbar-actions">
-                    <a href="workouts.html" class="btn">Log Workout</a>
                     <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme">☀️</button>
                 </div>
             </header>
 
-            <div id="mobile-nav-drawer" class="mobile-nav-drawer">
-                <nav class="mobile-nav-grid" aria-label="Mobile navigation">
-                    <a href="index.html">Home</a>
-                    <a href="dashboard.html" class="active">Dashboard</a>
-                    <a href="workouts.html">Workouts</a>
-                    <a href="progress.html">Progress</a>
-                    <a href="bmi.html">BMI</a>
-                    <a href="nutrition.html">Nutrition</a>
-                    <a href="profile.html">Profile</a>
-                    <a href="login.html">Logout</a>
-                </nav>
-            </div>
-
             <main class="dashboard-container">
+                <section class="dashboard-hero panel-card" aria-label="Welcome">
+                    <div class="dashboard-hero-text">
+                        <p class="hero-date" id="dash-date"></p>
+                        <h2 id="dash-greeting">Welcome back</h2>
+                        <p id="dash-summary">Loading your summary...</p>
+                    </div>
+                    <a href="workouts.html" class="btn">Start a Workout</a>
+                </section>
+
+                <p id="dash-stats" class="form-message error-message"></p>
+
                 <section aria-label="Key fitness metrics" class="dashboard-cards">
                     <div class="dashboard-card">
-                        <div class="kpi-card-header">
-                            <h3>Today's Workouts</h3>
-                            <span class="kpi-icon" aria-hidden="true">🏋️</span>
-                        </div>
+                        <h3>Today's Workouts</h3>
                         <p id="dash-workouts" class="tabular-nums">0</p>
+                        <span id="dash-workouts-note" class="card-note">Completed today</span>
                     </div>
 
                     <div class="dashboard-card">
-                        <div class="kpi-card-header">
-                            <h3>Current Weight</h3>
-                            <span class="kpi-icon" aria-hidden="true">⚖️</span>
-                        </div>
+                        <h3>Current Weight</h3>
                         <p id="dash-weight" class="tabular-nums">-- kg</p>
+                        <span id="dash-weight-note" class="card-note">No weight recorded yet</span>
                     </div>
 
                     <div class="dashboard-card">
-                        <div class="kpi-card-header">
-                            <h3>Your BMI</h3>
-                            <span class="kpi-icon" aria-hidden="true">📏</span>
-                        </div>
+                        <h3>Your BMI</h3>
                         <p id="dash-bmi" class="tabular-nums">--</p>
+                        <span id="dash-bmi-note" class="card-note">Record your weight to see it</span>
                     </div>
 
                     <div class="dashboard-card">
-                        <div class="kpi-card-header">
-                            <h3>Daily Calories</h3>
-                            <span class="kpi-icon" aria-hidden="true">🔥</span>
-                        </div>
+                        <h3>Daily Calories</h3>
                         <p id="dash-calories" class="tabular-nums">0 kcal</p>
+                        <span id="dash-calories-note" class="card-note">Goal: -- kcal</span>
                     </div>
                 </section>
 
                 <div class="dashboard-grid-2">
-                    <section class="recent-activity panel-card">
+                    <section class="panel-card">
                         <div class="panel-card-header">
-                            <h2>Recent Activity</h2>
-                            <span class="status-badge neutral">Latest 5</span>
+                            <h2>This Week</h2>
+                            <span class="status-badge neutral">Goal: 3 workouts</span>
                         </div>
+                        <div class="calorie-progress-track">
+                            <div class="calorie-progress-fill" id="week-progress-fill"></div>
+                        </div>
+                        <p id="week-text" class="card-note">0 of 3 workouts completed this week</p>
+                        <p id="week-total" class="card-note"></p>
+                    </section>
 
-                        <div id="recent-activity-list">
-                            <div class="activity-card">
-                                <h3>No activity yet</h3>
-                                <p>Your workout and fitness activities will appear here.</p>
-                            </div>
+                    <section class="panel-card">
+                        <div class="panel-card-header">
+                            <h2>Calories Today</h2>
+                            <a href="nutrition.html" class="panel-link">View meals</a>
                         </div>
+                        <div class="calorie-progress-track">
+                            <div class="calorie-progress-fill" id="dash-calorie-fill"></div>
+                        </div>
+                        <p id="dash-calorie-text" class="card-note">0 of 2000 kcal</p>
+                        <div class="macro-row" id="dash-macros"></div>
+                    </section>
+                </div>
+
+                <div class="dashboard-grid-2">
+                    <section class="panel-card">
+                        <div class="panel-card-header">
+                            <h2>Weight Trend</h2>
+                            <a href="progress.html" class="panel-link">View progress</a>
+                        </div>
+                        <div id="dash-weight-trend"></div>
+                        <p id="dash-weight-text" class="card-note"></p>
                     </section>
 
                     <section class="quick-actions panel-card">
@@ -120,11 +130,25 @@
                         <div class="action-container">
                             <a href="workouts.html"><span>Log Workout</span><span>&rarr;</span></a>
                             <a href="progress.html" class="secondary-action"><span>Record Weight</span><span>&rarr;</span></a>
-                            <a href="nutrition.html" class="secondary-action"><span>Add Meal</span><span>&rarr;</span></a>
+                            <a href="add-meal.html" class="secondary-action"><span>Add Meal</span><span>&rarr;</span></a>
                             <a href="bmi.html" class="secondary-action"><span>Calculate BMI</span><span>&rarr;</span></a>
                         </div>
                     </section>
                 </div>
+
+                <section class="recent-activity panel-card">
+                    <div class="panel-card-header">
+                        <h2>Recent Activity</h2>
+                        <span class="status-badge neutral">Latest 5</span>
+                    </div>
+
+                    <div id="recent-activity-list">
+                        <div class="empty-state">
+                            <h3>No activity yet</h3>
+                            <p>Your workouts and weight records will appear here.</p>
+                        </div>
+                    </div>
+                </section>
             </main>
         </div>
     </div>

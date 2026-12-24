@@ -11,6 +11,53 @@ function isValidEmail(email) {
     return email.indexOf("@") > 0 && email.indexOf(".", email.indexOf("@")) > 0;
 }
 
+// Sends data to the backend and returns the response and its message
+async function sendToServer(url, data) {
+    const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+    const result = await response.json();
+    return { ok: response.ok, message: result.message };
+}
+
+async function registerUser(user) {
+    try {
+        const answer = await sendToServer("/api/auth/register", user);
+
+        if (!answer.ok) {
+            showAuthMessage(answer.message, false);
+            return;
+        }
+
+        showAuthMessage("Account created successfully! Redirecting to login...", true);
+        setTimeout(function () {
+            window.location.href = "login.html";
+        }, 1000);
+    } catch (error) {
+        showAuthMessage("Could not reach the server. Please try again.", false);
+    }
+}
+
+async function loginUser(email, password) {
+    try {
+        const answer = await sendToServer("/api/auth/login", { email: email, password: password });
+
+        if (!answer.ok) {
+            showAuthMessage(answer.message, false);
+            return;
+        }
+
+        showAuthMessage("Login successful! Redirecting to dashboard...", true);
+        setTimeout(function () {
+            window.location.href = "dashboard.html";
+        }, 800);
+    } catch (error) {
+        showAuthMessage("Could not reach the server. Please try again.", false);
+    }
+}
+
 if (registerForm) {
     registerForm.onsubmit = function () {
         let fullname = document.getElementById("fullname").value.trim();
@@ -45,19 +92,12 @@ if (registerForm) {
             return false;
         }
 
-        let user = {
+        registerUser({
             fullname: fullname,
             email: email,
             height: height,
             password: password
-        };
-
-        localStorage.setItem("fittrack_user", JSON.stringify(user));
-        showAuthMessage("Account created successfully! Redirecting to login...", true);
-
-        setTimeout(function () {
-            window.location.href = "login.html";
-        }, 1000);
+        });
 
         return false;
     };
@@ -78,28 +118,8 @@ if (loginForm) {
             return false;
         }
 
-        if (password.length < 8) {
-            showAuthMessage("Password must be at least 8 characters long.", false);
-            return false;
-        }
+        loginUser(email, password);
 
-        let savedUser = localStorage.getItem("fittrack_user");
-        if (savedUser) {
-            let user = JSON.parse(savedUser);
-            if (user.email === email && user.password === password) {
-                localStorage.setItem("fittrack_logged_in", "true");
-                showAuthMessage("Login successful! Redirecting to dashboard...", true);
-                setTimeout(function () {
-                    window.location.href = "dashboard.html";
-                }, 800);
-                return false;
-            } else {
-                showAuthMessage("Incorrect email or password.", false);
-                return false;
-            }
-        } else {
-            showAuthMessage("No account found. Please create an account first.", false);
-            return false;
-        }
+        return false;
     };
 }
