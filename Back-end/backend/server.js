@@ -18,11 +18,20 @@ const dashboardRoutes = require("./routes/dashboardRoutes");
 
 const app = express();
 
-// The frontend files (HTML, CSS, js) are in the project folder, or in its "Front-end" folder
-// (this is the layout on GitHub). The server uses whichever one exists.
-let projectFolder = path.join(__dirname, "..");
-if (fs.existsSync(path.join(projectFolder, "Front-end"))) {
-    projectFolder = path.join(projectFolder, "Front-end");
+// The frontend files (HTML, CSS, js) are in a "Front-end" folder. On GitHub it is next to "Back-end":
+//   Front-end/   and   Back-end/backend/server.js
+// The server checks these places in order and uses the first one that exists.
+const frontendPlaces = [
+    path.join(__dirname, "..", "..", "Front-end"),
+    path.join(__dirname, "..", "Front-end"),
+    path.join(__dirname, "..")
+];
+let projectFolder = frontendPlaces[frontendPlaces.length - 1];
+for (let i = 0; i < frontendPlaces.length; i++) {
+    if (fs.existsSync(frontendPlaces[i])) {
+        projectFolder = frontendPlaces[i];
+        break;
+    }
 }
 
 // Do not tell visitors which software the server uses
