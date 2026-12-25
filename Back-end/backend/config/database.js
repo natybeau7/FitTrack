@@ -96,22 +96,24 @@ const createTableQueries = [
     )`
 ];
 
-// Databases created before the dashboard stage do not have the created_at column yet
+// Columns added after the first version of the tables.
+// A column that already exists is skipped: runAddColumnQuery() ignores the "duplicate column" error.
+// (The words "IF NOT EXISTS" are not used here because MySQL 8 does not understand them.)
 const addColumnQueries = [
-    "ALTER TABLE weight_records ADD COLUMN IF NOT EXISTS created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP",
-    "ALTER TABLE meals ADD COLUMN IF NOT EXISTS created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP",
+    "ALTER TABLE weight_records ADD COLUMN created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP",
+    "ALTER TABLE meals ADD COLUMN created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP",
 
     // Nutrition details. They stay empty (NULL) when the value is not known.
-    "ALTER TABLE meals ADD COLUMN IF NOT EXISTS protein DECIMAL(6,1) NULL",
-    "ALTER TABLE meals ADD COLUMN IF NOT EXISTS carbs DECIMAL(6,1) NULL",
-    "ALTER TABLE meals ADD COLUMN IF NOT EXISTS fat DECIMAL(6,1) NULL",
-    "ALTER TABLE meals ADD COLUMN IF NOT EXISTS serving_text VARCHAR(80) NULL",
-    "ALTER TABLE meals ADD COLUMN IF NOT EXISTS food_source VARCHAR(20) NULL",
-    "ALTER TABLE local_foods ADD COLUMN IF NOT EXISTS category VARCHAR(40) NULL",
-    "ALTER TABLE local_foods ADD COLUMN IF NOT EXISTS protein DECIMAL(6,1) NULL",
-    "ALTER TABLE local_foods ADD COLUMN IF NOT EXISTS carbs DECIMAL(6,1) NULL",
-    "ALTER TABLE local_foods ADD COLUMN IF NOT EXISTS fat DECIMAL(6,1) NULL",
-    "ALTER TABLE local_foods ADD COLUMN IF NOT EXISTS note VARCHAR(150) NULL"
+    "ALTER TABLE meals ADD COLUMN protein DECIMAL(6,1) NULL",
+    "ALTER TABLE meals ADD COLUMN carbs DECIMAL(6,1) NULL",
+    "ALTER TABLE meals ADD COLUMN fat DECIMAL(6,1) NULL",
+    "ALTER TABLE meals ADD COLUMN serving_text VARCHAR(80) NULL",
+    "ALTER TABLE meals ADD COLUMN food_source VARCHAR(20) NULL",
+    "ALTER TABLE local_foods ADD COLUMN category VARCHAR(40) NULL",
+    "ALTER TABLE local_foods ADD COLUMN protein DECIMAL(6,1) NULL",
+    "ALTER TABLE local_foods ADD COLUMN carbs DECIMAL(6,1) NULL",
+    "ALTER TABLE local_foods ADD COLUMN fat DECIMAL(6,1) NULL",
+    "ALTER TABLE local_foods ADD COLUMN note VARCHAR(150) NULL"
 ];
 
 // name, muscle group, equipment, instructions
@@ -242,33 +244,60 @@ async function addSampleData(db) {
     }
 }
 
-async function setupDatabase() {
-    // Step 1: connect to MariaDB without choosing a database
-    const firstConnection = await mysql.createConnection({
+// The connection settings come from the .env file (or the environment variables of the hosting site).
+function getConnectionSettings() {
+    const settings = {
         host: process.env.DB_HOST,
+        port: Number(process.env.DB_PORT) || 3306,
         user: process.env.DB_USER,
         password: process.env.DB_PASSWORD
-    });
+    };
 
-    // Step 2: create the database if it does not exist
-    await firstConnection.query("CREATE DATABASE IF NOT EXISTS `" + process.env.DB_NAME + "`");
-    await firstConnection.end();
+    // Online databases need an encrypted connection: set DB_SSL=true
+    if (process.env.DB_SSL === "true") {
+        settings.ssl = { rejectUnauthorized: true };
+        // Some hosts (for example Aiven) give a certificate file. Paste its text in DB_SSL_CA.
+        if (process.env.DB_SSL_CA) {
+            settings.ssl.ca = process.env.DB_SSL_CA.replace(/\\n/g, "\n");
+        }
+    }
+    return settings;
+}
+
+// Adds one column. If the column already exists (MySQL error 1060), that is fine.
+async function runAddColumnQuery(db, query) {
+    try {
+        await db.query(query);
+    } catch (error) {
+        if (error.errno !== 1060) {
+            throw error;
+        }
+    }
+}
+
+async function setupDatabase() {
+    // Step 1 and 2: create the database if it does not exist.
+    // Online hosts often give a ready database and do not allow this, so a failure is not fatal.
+    try {
+        const firstConnection = await mysql.createConnection(getConnectionSettings());
+        await firstConnection.query("CREATE DATABASE IF NOT EXISTS `" + process.env.DB_NAME + "`");
+        await firstConnection.end();
+    } catch (error) {
+        console.log("Could not create the database (it may already exist): " + error.message);
+    }
 
     // Step 3: connect to our database
-    pool = mysql.createPool({
-        host: process.env.DB_HOST,
-        user: process.env.DB_USER,
-        password: process.env.DB_PASSWORD,
-        database: process.env.DB_NAME,
-        dateStrings: true
-    });
+    const poolSettings = getConnectionSettings();
+    poolSettings.database = process.env.DB_NAME;
+    poolSettings.dateStrings = true;
+    pool = mysql.createPool(poolSettings);
 
     // Step 4: create the tables and the sample data
     for (let i = 0; i < createTableQueries.length; i++) {
         await pool.query(createTableQueries[i]);
     }
     for (let i = 0; i < addColumnQueries.length; i++) {
-        await pool.query(addColumnQueries[i]);
+        await runAddColumnQuery(pool, addColumnQueries[i]);
     }
     await addSampleData(pool);
 
