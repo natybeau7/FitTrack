@@ -4,6 +4,9 @@ const cache = require("./cache");
 // Saved WorkoutDB searches (kept for 1 hour) so the free monthly request limit is not wasted
 const workoutDbCache = cache.createCache(60, 200);
 
+// When WorkoutDB does not answer, we do not ask it again for 5 minutes (until this time)
+let workoutDbPausedUntil = 0;
+
 // The wger exercises are downloaded once and kept here until the server stops
 let wgerExercises = null;
 
@@ -57,7 +60,14 @@ async function loadWgerExercises() {
                 instructions = "No instructions available.";
             }
 
+            // The first picture of the exercise (if there is one)
+            let image = null;
+            if (item.images.length > 0) {
+                image = cleanImageAddress(item.images[0].image);
+            }
+
             allExercises.push({
+                image: image,
                 name: english.name,
                 muscleGroup: muscleGroup,
                 equipment: equipmentNames.length > 0 ? equipmentNames.join(", ") : "None",
@@ -88,6 +98,12 @@ async function searchWorkoutDb(term) {
         throw error;
     }
 
+    if (Date.now() < workoutDbPausedUntil) {
+        const error = new Error("WorkoutDB did not answer a moment ago, so it is skipped for now");
+        error.reason = "unavailable";
+        throw error;
+    }
+
     const key = term.toLowerCase();
     const saved = workoutDbCache.get(key);
     if (saved !== null) {
@@ -100,10 +116,16 @@ async function searchWorkoutDb(term) {
     url.searchParams.set("limit", "10");
     url.searchParams.set("lang", "en");
 
-    const response = await fetch(url, {
-        headers: { "X-API-Key": apiKey },
-        signal: AbortSignal.timeout(10000)
-    });
+    let response = null;
+    try {
+        response = await fetch(url, {
+            headers: { "X-API-Key": apiKey },
+            signal: AbortSignal.timeout(10000)
+        });
+    } catch (error) {
+        workoutDbPausedUntil = Date.now() + 5 * 60 * 1000;
+        throw error;
+    }
     if (!response.ok) {
         const error = new Error("WorkoutDB answered with status " + response.status);
         if (response.status === 401 || response.status === 403) {
@@ -201,4 +223,18 @@ async function searchExercises(term) {
     }
 }
 
-module.exports = { searchExercises };
+// Finds a picture or GIF for an exercise name. Returns null when none is found.
+async function findImageByName(name) {
+    const result = await searchExercises(name);
+    if (result.source === "local") {
+        throw new Error("The online exercise lists are not available");
+    }
+    for (let i = 0; i < result.exercises.length; i++) {
+        if (result.exercises[i].image) {
+            return result.exercises[i].image;
+        }
+    }
+    return null;
+}
+
+module.exports = { searchExercises, findImageByName };

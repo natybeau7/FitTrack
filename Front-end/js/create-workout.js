@@ -49,6 +49,7 @@ function addExerciseToPlan(exercise) {
         equipment: exercise.equipment,
         instructions: exercise.instructions,
         source: exercise.source,
+        image: exercise.image,
         sets: 3,
         repsOrDuration: "Repetitions: 10"
     });
