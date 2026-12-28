@@ -148,12 +148,21 @@ const seedExercises = [
     ["Lunges", "Legs", "None", "Step forward and lower your hips until both knees are bent at 90 degrees."],
     ["Diamond Push-ups", "Triceps", "None", "Place hands close together under your chest and lower slowly."],
     ["Bulgarian Split Squats", "Legs", "Bench", "Rest your back foot on a bench and lower into a single-leg squat."],
-    ["Pike Push-ups", "Shoulders", "None", "Form an inverted V with your body and lower your head toward the floor."],
+    ["Incline Push-up", "Chest", "None", "Place your hands on a bench or step, keep your body straight and lower your chest toward it."],
     ["Glute Bridges", "Glutes", "None", "Lie on your back with knees bent and lift your hips upward."],
     ["Jump Rope", "Full Body", "Jump rope", "Keep a steady pace with light jumps on the balls of your feet."],
     ["Squat Jumps", "Legs", "None", "Lower into a squat and explode upward into a jump."],
-    ["Skater Jumps", "Legs", "None", "Leap side to side from one foot to the other."],
-    ["Plank Jacks", "Core", "None", "In a plank position, jump your feet out and back together."]
+    ["Calf Raise", "Legs", "None", "Stand on the edge of a step, rise onto your toes and lower your heels slowly."],
+    ["Russian Twist", "Core", "None", "Sit with your knees bent and feet lifted, lean back and twist your body from side to side."]
+];
+
+// Three built-in exercises were replaced because no GIF exists for them.
+// Databases made before that get the new exercise in place of the old one (the plans keep working).
+// old name, new name, muscle group, instructions
+const replacedExercises = [
+    ["Pike Push-ups", "Incline Push-up", "Chest", "Place your hands on a bench or step, keep your body straight and lower your chest toward it."],
+    ["Skater Jumps", "Calf Raise", "Legs", "Stand on the edge of a step, rise onto your toes and lower your heels slowly."],
+    ["Plank Jacks", "Russian Twist", "Core", "Sit with your knees bent and feet lifted, lean back and twist your body from side to side."]
 ];
 
 // slug, name, description, level, days per week, then [exercise name, sets, reps or duration]
@@ -173,14 +182,14 @@ const seedPlans = [
     ["muscle-building", "Muscle Building", "Focus on strength training and muscle development.", "Intermediate", 4, [
         ["Diamond Push-ups", 4, "Repetitions: 10"],
         ["Bulgarian Split Squats", 4, "Repetitions: 10 each leg"],
-        ["Pike Push-ups", 3, "Repetitions: 10"],
+        ["Incline Push-up", 3, "Repetitions: 10"],
         ["Glute Bridges", 4, "Repetitions: 15"]
     ]],
     ["cardio-endurance", "Cardio & Endurance", "Improve your stamina, cardiovascular health, and endurance.", "Stamina", 5, [
         ["Jump Rope", 4, "Duration: 60 seconds"],
         ["Squat Jumps", 3, "Repetitions: 15"],
-        ["Skater Jumps", 3, "Duration: 45 seconds"],
-        ["Plank Jacks", 3, "Duration: 30 seconds"]
+        ["Calf Raise", 3, "Duration: 45 seconds"],
+        ["Russian Twist", 3, "Duration: 30 seconds"]
     ]]
 ];
 
@@ -244,6 +253,15 @@ async function addSampleData(db) {
             }
         }
         console.log("Sample workout plans added.");
+    }
+
+    // Replaces the old built-in exercises in older databases (the picture is looked up again)
+    for (let i = 0; i < replacedExercises.length; i++) {
+        const row = replacedExercises[i];
+        await db.query(
+            "UPDATE exercises SET name = ?, muscle_group = ?, instructions = ?, image_url = NULL WHERE name = ? AND source = 'local'",
+            [row[1], row[2], row[3], row[0]]
+        );
     }
 
     // Adds foods that are missing and fills the details of older rows
