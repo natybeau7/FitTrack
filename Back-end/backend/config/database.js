@@ -88,6 +88,12 @@ const createTableQueries = [
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
     )`,
 
+    // Exercise GIFs downloaded from WorkoutX are kept here, so each GIF is downloaded only once
+    `CREATE TABLE IF NOT EXISTS exercise_gifs (
+        gif_id VARCHAR(20) PRIMARY KEY,
+        image LONGBLOB NOT NULL
+    )`,
+
     // Codes sent by email for the "Forgot password" page. Only a hash of the code is saved.
     `CREATE TABLE IF NOT EXISTS password_resets (
         id INT AUTO_INCREMENT PRIMARY KEY,
@@ -306,12 +312,20 @@ async function setupDatabase() {
     poolSettings.dateStrings = true;
     pool = mysql.createPool(poolSettings);
 
+    // The first time the exercise_gifs table is created, the exercise pictures looked up earlier
+    // (from another source) are cleared, so they are looked up again and get GIFs.
+    const [gifTable] = await pool.query("SHOW TABLES LIKE 'exercise_gifs'");
+    const gifTableIsNew = gifTable.length === 0;
+
     // Step 4: create the tables and the sample data
     for (let i = 0; i < createTableQueries.length; i++) {
         await pool.query(createTableQueries[i]);
     }
     for (let i = 0; i < addColumnQueries.length; i++) {
         await runAddColumnQuery(pool, addColumnQueries[i]);
+    }
+    if (gifTableIsNew) {
+        await pool.query("UPDATE exercises SET image_url = NULL");
     }
     await addSampleData(pool);
 

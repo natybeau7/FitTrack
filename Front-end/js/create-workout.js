@@ -125,18 +125,21 @@ function renderPlanExercises() {
     }
 }
 
-// Tells the user why WorkoutDB was not used
-function explainWorkoutDbProblem(status) {
+// Tells the user why WorkoutX was not used
+function explainWorkoutXProblem(status) {
+    if (status === "no_match") {
+        return "(WorkoutX has no exercise with this name.)";
+    }
     if (status === "no_key") {
-        return "(No WorkoutDB key is set up.)";
+        return "(No WorkoutX key is set up.)";
     }
     if (status === "bad_key") {
-        return "(The WorkoutDB key is not valid.)";
+        return "(The WorkoutX key is not valid.)";
     }
     if (status === "rate_limited") {
-        return "(The WorkoutDB request limit was reached.)";
+        return "(The WorkoutX request limit was reached.)";
     }
-    return "(WorkoutDB is not available right now.)";
+    return "(WorkoutX is not available right now.)";
 }
 
 // One search result card for an exercise (the picture is only shown when the exercise has one)
@@ -219,10 +222,10 @@ async function searchExercises() {
             return;
         }
 
-        if (data.source === "workoutdb") {
-            showMessage(searchMessage, "Found " + data.exercises.length + " exercises (from WorkoutDB).", true);
+        if (data.source === "workoutx") {
+            showMessage(searchMessage, "Found " + data.exercises.length + " exercises (from WorkoutX).", true);
         } else if (data.source === "wger") {
-            showMessage(searchMessage, "Found " + data.exercises.length + " exercises (from wger.de). " + explainWorkoutDbProblem(data.apiStatus), true);
+            showMessage(searchMessage, "Found " + data.exercises.length + " exercises (from wger.de). " + explainWorkoutXProblem(data.apiStatus), true);
         } else {
             showMessage(searchMessage, "The online exercise lists are not available. Showing saved exercises.", false);
         }

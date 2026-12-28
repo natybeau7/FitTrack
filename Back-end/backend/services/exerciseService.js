@@ -1,11 +1,11 @@
 const database = require("../config/database");
 const cache = require("./cache");
 
-// Saved WorkoutDB searches (kept for 1 hour) so the free monthly request limit is not wasted
-const workoutDbCache = cache.createCache(60, 200);
+// Saved WorkoutX searches (kept for 1 hour) so the free request limit is not wasted
+const workoutXCache = cache.createCache(60, 200);
 
-// When WorkoutDB does not answer, we do not ask it again for 5 minutes (until this time)
-let workoutDbPausedUntil = 0;
+// When WorkoutX does not answer, we do not ask it again for 5 minutes (until this time)
+let workoutXPausedUntil = 0;
 
 // The wger exercises are downloaded once and kept here until the server stops
 let wgerExercises = null;
@@ -89,45 +89,54 @@ function cleanImageAddress(address) {
     return null;
 }
 
-// Searches WorkoutDB (https://work-out-db.com). The API key stays here in the backend.
-async function searchWorkoutDb(term) {
-    const apiKey = process.env.WORKOUTDB_API_KEY;
+// Makes a name easier to find: "Push-ups" becomes "push-up", "Squats" becomes "squat"
+function simplifyName(name) {
+    let text = name.toLowerCase().trim();
+    if (text.length > 3 && text.charAt(text.length - 1) === "s") {
+        text = text.slice(0, text.length - 1);
+    }
+    return text;
+}
+
+// Searches WorkoutX (https://workoutxapp.com). The API key stays here in the backend.
+// The free plan has only 500 requests in total, so every answer is saved for 1 hour.
+async function searchWorkoutX(term) {
+    const apiKey = process.env.WORKOUTX_API_KEY;
     if (!apiKey) {
-        const error = new Error("No WorkoutDB API key in the .env file");
+        const error = new Error("No WorkoutX API key in the .env file");
         error.reason = "no_key";
         throw error;
     }
 
-    if (Date.now() < workoutDbPausedUntil) {
-        const error = new Error("WorkoutDB did not answer a moment ago, so it is skipped for now");
+    if (Date.now() < workoutXPausedUntil) {
+        const error = new Error("WorkoutX did not answer a moment ago, so it is skipped for now");
         error.reason = "unavailable";
         throw error;
     }
 
-    const key = term.toLowerCase();
-    const saved = workoutDbCache.get(key);
+    const searchText = simplifyName(term);
+    const saved = workoutXCache.get(searchText);
     if (saved !== null) {
         return saved;
     }
 
-    const address = process.env.WORKOUTDB_BASE_URL || "https://api.work-out-db.com";
-    const url = new URL(address + "/v1/exercises/search");
-    url.searchParams.set("q", term);
-    url.searchParams.set("limit", "10");
-    url.searchParams.set("lang", "en");
+    const address = process.env.WORKOUTX_BASE_URL || "https://api.workoutxapp.com";
+    const url = new URL(address + "/v1/exercises/name/" + encodeURIComponent(searchText));
+    url.searchParams.set("limit", "50");
 
     let response = null;
     try {
         response = await fetch(url, {
-            headers: { "X-API-Key": apiKey },
+            headers: { "X-WorkoutX-Key": apiKey },
             signal: AbortSignal.timeout(10000)
         });
     } catch (error) {
-        workoutDbPausedUntil = Date.now() + 5 * 60 * 1000;
+        workoutXPausedUntil = Date.now() + 5 * 60 * 1000;
         throw error;
     }
+
     if (!response.ok) {
-        const error = new Error("WorkoutDB answered with status " + response.status);
+        const error = new Error("WorkoutX answered with status " + response.status);
         if (response.status === 401 || response.status === 403) {
             error.reason = "bad_key";
         } else if (response.status === 429) {
@@ -138,10 +147,10 @@ async function searchWorkoutDb(term) {
         throw error;
     }
 
-    // The answer looks like { data: [ ...exercises ], meta: {...} }
+    // The answer looks like { total: 14, count: 5, data: [ ...exercises ] }
     const body = await response.json();
     if (!body || !Array.isArray(body.data)) {
-        const error = new Error("WorkoutDB sent an answer we do not understand");
+        const error = new Error("WorkoutX sent an answer we do not understand");
         error.reason = "unavailable";
         throw error;
     }
@@ -153,23 +162,15 @@ async function searchWorkoutDb(term) {
             continue;
         }
 
-        // Not every exercise has every field, so each one is checked
         let instructions = "No instructions available.";
         if (Array.isArray(item.instructions) && item.instructions.length > 0) {
             instructions = item.instructions.join(" ").slice(0, 600);
-        } else if (item.description) {
-            instructions = String(item.description).slice(0, 600);
         }
 
-        // The demonstration picture: GIF first, then the first photo, then the video poster
+        // The GIF needs our API key, so the browser gets it from our own server (see getGif)
         let image = null;
-        const media = item.media || {};
-        image = cleanImageAddress(item.gifUrl) || cleanImageAddress(media.gif);
-        if (image === null && Array.isArray(media.photos)) {
-            image = cleanImageAddress(media.photos[0]);
-        }
-        if (image === null && media.video) {
-            image = cleanImageAddress(media.video.poster);
+        if (isGifId(item.id)) {
+            image = "/api/gifs/" + item.id;
         }
 
         exercises.push({
@@ -182,19 +183,58 @@ async function searchWorkoutDb(term) {
         });
     }
 
-    workoutDbCache.set(key, exercises);
-    return exercises;
+    // Many exercises can match a word. The shortest names are the closest to what was typed,
+    // so the 5 shortest are kept (this saves GIF downloads too).
+    exercises.sort(function (a, b) {
+        return a.name.length - b.name.length;
+    });
+    const closest = exercises.slice(0, 5);
+
+    workoutXCache.set(searchText, closest);
+    return closest;
 }
 
-// Searches the exercises in this order: WorkoutDB, wger, then the exercises saved in our database.
-// apiStatus tells the page why WorkoutDB was not used ("ok", "no_key", "bad_key", "rate_limited" or "unavailable").
+// A GIF id is only letters, numbers, "-" and "_" (for example "0492")
+function isGifId(id) {
+    return typeof id === "string" && /^[A-Za-z0-9_-]{1,20}$/.test(id);
+}
+
+// Downloads one GIF from WorkoutX. Returns the picture bytes, or null when it cannot be downloaded.
+async function downloadGif(gifId) {
+    const apiKey = process.env.WORKOUTX_API_KEY;
+    if (!apiKey || !isGifId(gifId)) {
+        return null;
+    }
+
+    const address = process.env.WORKOUTX_BASE_URL || "https://api.workoutxapp.com";
+    try {
+        const response = await fetch(address + "/v1/gifs/" + gifId + ".gif", {
+            headers: { "X-WorkoutX-Key": apiKey },
+            signal: AbortSignal.timeout(15000)
+        });
+        if (!response.ok) {
+            return null;
+        }
+        return Buffer.from(await response.arrayBuffer());
+    } catch (error) {
+        console.log("Could not download the GIF: " + error.message);
+        return null;
+    }
+}
+
+// Searches the exercises in this order: WorkoutX, wger, then the exercises saved in our database.
+// apiStatus tells the page why WorkoutX was not used ("ok", "no_key", "bad_key", "rate_limited" or "unavailable").
 async function searchExercises(term) {
     let apiStatus = "ok";
     try {
-        const exercises = await searchWorkoutDb(term);
-        return { source: "workoutdb", apiStatus: "ok", exercises: exercises };
+        const exercises = await searchWorkoutX(term);
+        if (exercises.length > 0) {
+            return { source: "workoutx", apiStatus: "ok", exercises: exercises };
+        }
+        // WorkoutX knows no exercise with this name, so wger is tried next
+        apiStatus = "no_match";
     } catch (error) {
-        console.log("Could not use the WorkoutDB API: " + error.message);
+        console.log("Could not use the WorkoutX API: " + error.message);
         apiStatus = error.reason || "unavailable";
     }
 
@@ -229,12 +269,19 @@ async function findImageByName(name) {
     if (result.source === "local") {
         throw new Error("The online exercise lists are not available");
     }
+
+    // Of all the matches that have a picture, the one with the shortest name is the closest to what we asked
+    let best = null;
     for (let i = 0; i < result.exercises.length; i++) {
-        if (result.exercises[i].image) {
-            return result.exercises[i].image;
+        const exercise = result.exercises[i];
+        if (exercise.image && (best === null || exercise.name.length < best.name.length)) {
+            best = exercise;
         }
     }
-    return null;
+    if (best === null) {
+        return null;
+    }
+    return best.image;
 }
 
-module.exports = { searchExercises, findImageByName };
+module.exports = { searchExercises, findImageByName, downloadGif, isGifId };

@@ -14,6 +14,7 @@ router.post("/workout-logs", requireLogin, workoutController.logWorkout);
 router.get("/workout-logs", requireLogin, workoutController.getHistory);
 
 
+router.get("/gifs/:id", requireLogin, workoutController.getGif);
 router.get("/exercises/search", requireLogin, workoutController.searchExercises);
 
 module.exports = router;

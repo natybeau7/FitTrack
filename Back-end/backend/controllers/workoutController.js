@@ -103,9 +103,15 @@ async function getPlan(req, res) {
     }
 }
 
-// Only web pictures (https) are saved. Anything else becomes an empty text.
+// Only web pictures (https) and our own GIF addresses are saved. Anything else becomes an empty text.
 function cleanImageAddress(address) {
-    if (typeof address === "string" && address.indexOf("https://") === 0) {
+    if (typeof address !== "string") {
+        return "";
+    }
+    if (address.indexOf("/api/gifs/") === 0 && exerciseService.isGifId(address.slice(10))) {
+        return address;
+    }
+    if (address.indexOf("https://") === 0) {
         return address.slice(0, 500);
     }
     return "";
@@ -126,6 +132,38 @@ async function findAndSaveImage(db, exerciseId, exerciseName) {
 
     await db.query("UPDATE exercises SET image_url = ? WHERE id = ?", [image, exerciseId]);
     return image;
+}
+
+// Sends one exercise GIF to the browser. The GIF is downloaded from WorkoutX only the first time
+// and then kept in our own database, because the free WorkoutX plan has only 500 requests.
+async function getGif(req, res) {
+    try {
+        const gifId = String(req.params.id || "");
+        if (!exerciseService.isGifId(gifId)) {
+            return res.status(404).send("Not found.");
+        }
+
+        const db = database.getPool();
+        const [rows] = await db.query("SELECT image FROM exercise_gifs WHERE gif_id = ?", [gifId]);
+
+        let picture = null;
+        if (rows.length > 0) {
+            picture = rows[0].image;
+        } else {
+            picture = await exerciseService.downloadGif(gifId);
+            if (picture === null) {
+                return res.status(404).send("Not found.");
+            }
+            await db.query("INSERT IGNORE INTO exercise_gifs (gif_id, image) VALUES (?, ?)", [gifId, picture]);
+        }
+
+        res.set("Content-Type", "image/gif");
+        res.set("Cache-Control", "private, max-age=86400");
+        res.send(picture);
+    } catch (error) {
+        console.log(error);
+        res.status(500).send("Something went wrong.");
+    }
 }
 
 // Runs once when the server starts: finds pictures for exercises that have none yet,
@@ -188,7 +226,7 @@ async function createPlan(req, res) {
             }
 
             let source = "custom";
-            if (exercises[i].source === "wger" || exercises[i].source === "workoutdb") {
+            if (exercises[i].source === "wger" || exercises[i].source === "workoutx") {
                 source = exercises[i].source;
             }
 
@@ -343,4 +381,4 @@ async function searchExercises(req, res) {
     }
 }
 
-module.exports = { getPlans, getPlan, createPlan, deletePlan, logWorkout, getHistory, searchExercises, fillMissingImages };
+module.exports = { getPlans, getPlan, createPlan, deletePlan, logWorkout, getHistory, searchExercises, fillMissingImages, getGif };
