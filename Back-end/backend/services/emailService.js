@@ -6,7 +6,30 @@ function makeEmailText(code) {
     return "Your FitTrack password reset code is: " + code + "\n\nThe code works for 10 minutes. If you did not ask for it, you can ignore this email.";
 }
 
-// Way 1: Brevo (https://www.brevo.com). It sends the email over normal HTTPS,
+// Way 1: Resend (https://resend.com), also over HTTPS. Without a verified domain of your own,
+// it can only send to the email address you signed up with (good enough for a demo).
+async function sendWithResend(toEmail, code) {
+    const response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+            "Authorization": "Bearer " + process.env.RESEND_API_KEY,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            from: process.env.EMAIL_FROM || "FitTrack <onboarding@resend.dev>",
+            to: [toEmail],
+            subject: emailSubject,
+            text: makeEmailText(code)
+        }),
+        signal: AbortSignal.timeout(15000)
+    });
+
+    if (!response.ok) {
+        throw new Error("Resend answered with status " + response.status + ": " + (await response.text()));
+    }
+}
+
+// Way 2: Brevo (https://www.brevo.com). It sends the email over normal HTTPS,
 // so it also works on hosts that block the Gmail mail ports (like Render's free plan).
 async function sendWithBrevo(toEmail, code) {
     const response = await fetch("https://api.brevo.com/v3/smtp/email", {
@@ -29,7 +52,7 @@ async function sendWithBrevo(toEmail, code) {
     }
 }
 
-// Way 2: Gmail with an App Password. The short time limits make it fail fast
+// Way 3: Gmail with an App Password. The short time limits make it fail fast
 // instead of freezing when the host does not allow mail connections.
 async function sendWithGmail(toEmail, code) {
     const transporter = nodemailer.createTransport({
@@ -49,8 +72,14 @@ async function sendWithGmail(toEmail, code) {
 }
 
 // Sends the 6-digit password reset code to the user's email.
-// Brevo is used when BREVO_API_KEY is set, otherwise Gmail (EMAIL_USER and EMAIL_APP_PASSWORD).
+// Resend is used when RESEND_API_KEY is set, then Brevo when BREVO_API_KEY is set,
+// otherwise Gmail (EMAIL_USER and EMAIL_APP_PASSWORD).
 async function sendResetCode(toEmail, code) {
+    if (process.env.RESEND_API_KEY) {
+        await sendWithResend(toEmail, code);
+        return;
+    }
+
     if (process.env.BREVO_API_KEY) {
         await sendWithBrevo(toEmail, code);
         return;
