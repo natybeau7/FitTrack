@@ -115,7 +115,7 @@ const addColumnQueries = [
     "ALTER TABLE meals ADD COLUMN created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP",
 
     // Exercise picture or GIF. NULL = not looked up yet, empty text = looked up but none was found
-    "ALTER TABLE exercises ADD COLUMN IF NOT EXISTS image_url VARCHAR(500) NULL",
+    "ALTER TABLE exercises ADD COLUMN image_url VARCHAR(500) NULL",
 
     // Nutrition details. They stay empty (NULL) when the value is not known.
     "ALTER TABLE meals ADD COLUMN protein DECIMAL(6,1) NULL",
