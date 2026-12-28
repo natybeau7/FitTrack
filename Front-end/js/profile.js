@@ -8,6 +8,14 @@ const profileNameInput = document.getElementById("edit-name");
 const profileHeightInput = document.getElementById("edit-height");
 const profileMessage = document.getElementById("profile-message");
 
+const passwordForm = document.getElementById("password-form");
+const passwordMessage = document.getElementById("password-message");
+
+function showPasswordMessage(text, isSuccess) {
+    passwordMessage.textContent = text;
+    passwordMessage.className = "form-message " + (isSuccess ? "success-message" : "error-message");
+}
+
 function showSettingsMessage(text, isSuccess) {
     settingsMessage.textContent = text;
     settingsMessage.className = "form-message " + (isSuccess ? "success-message" : "error-message");
@@ -137,6 +145,54 @@ async function saveProfile(fullName, height) {
         showProfileMessage("Profile updated successfully!", true);
     } catch (error) {
         showProfileMessage("Could not reach the server. Please try again.", false);
+    }
+}
+
+passwordForm.onsubmit = function () {
+    let currentPassword = document.getElementById("current-password").value;
+    let newPassword = document.getElementById("new-password").value;
+    let confirmPassword = document.getElementById("confirm-password").value;
+
+    if (currentPassword === "" || newPassword === "" || confirmPassword === "") {
+        showPasswordMessage("Please fill in all three password fields.", false);
+        return false;
+    }
+    if (newPassword.length < 8) {
+        showPasswordMessage("The new password must be at least 8 characters long.", false);
+        return false;
+    }
+    if (newPassword !== confirmPassword) {
+        showPasswordMessage("The new passwords do not match.", false);
+        return false;
+    }
+
+    changePassword(currentPassword, newPassword);
+    return false;
+};
+
+async function changePassword(currentPassword, newPassword) {
+    try {
+        let response = await fetch("/api/auth/change-password", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ currentPassword: currentPassword, newPassword: newPassword })
+        });
+
+        if (response.status === 401) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        let result = await response.json();
+        if (!response.ok) {
+            showPasswordMessage(result.message, false);
+            return;
+        }
+
+        passwordForm.reset();
+        showPasswordMessage(result.message, true);
+    } catch (error) {
+        showPasswordMessage("Could not reach the server. Please try again.", false);
     }
 }
 

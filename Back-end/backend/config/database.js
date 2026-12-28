@@ -45,7 +45,8 @@ const createTableQueries = [
         muscle_group VARCHAR(50) NOT NULL,
         equipment VARCHAR(50) NOT NULL,
         instructions TEXT NOT NULL,
-        source VARCHAR(20) NOT NULL DEFAULT 'local'
+        source VARCHAR(20) NOT NULL DEFAULT 'local',
+        image_url VARCHAR(500) NULL
     )`,
 
     `CREATE TABLE IF NOT EXISTS plan_exercises (
@@ -87,6 +88,16 @@ const createTableQueries = [
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
     )`,
 
+    // Codes sent by email for the "Forgot password" page. Only a hash of the code is saved.
+    `CREATE TABLE IF NOT EXISTS password_resets (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        email VARCHAR(150) NOT NULL,
+        code_hash VARCHAR(255) NOT NULL,
+        attempts INT NOT NULL DEFAULT 0,
+        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        expires_at DATETIME NOT NULL
+    )`,
+
     // Extra table: foods used for food search when the nutrition API is not available
     `CREATE TABLE IF NOT EXISTS local_foods (
         id INT AUTO_INCREMENT PRIMARY KEY,
@@ -100,6 +111,9 @@ const createTableQueries = [
 const addColumnQueries = [
     "ALTER TABLE weight_records ADD COLUMN IF NOT EXISTS created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP",
     "ALTER TABLE meals ADD COLUMN IF NOT EXISTS created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP",
+
+    // Exercise picture or GIF. NULL = not looked up yet, empty text = looked up but none was found
+    "ALTER TABLE exercises ADD COLUMN IF NOT EXISTS image_url VARCHAR(500) NULL",
 
     // Nutrition details. They stay empty (NULL) when the value is not known.
     "ALTER TABLE meals ADD COLUMN IF NOT EXISTS protein DECIMAL(6,1) NULL",
