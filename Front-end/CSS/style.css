@@ -791,17 +791,23 @@ body.light-mode .auth-visual {
     line-height: 1.6;
 }
 
+/* The photo takes all the free space between the logo and the text */
+.auth-visual-photo {
+    flex: 1;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    margin: 24px 0;
+}
+
 .auth-visual-image {
+    flex: 1;
     width: 100%;
-    max-width: 420px;
-    aspect-ratio: 16 / 9;
+    height: 0;
+    min-height: 0;
     object-fit: cover;
     border-radius: var(--radius-md);
     display: block;
-}
-
-.auth-visual-photo {
-    max-width: 420px;
 }
 
 .photo-credit {
