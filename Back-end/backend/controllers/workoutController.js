@@ -322,7 +322,11 @@ async function deletePlan(req, res) {
     }
 }
 
+// A user can record at most 3 workouts in any rolling 12 hours
+const maxWorkoutsPer12Hours = 3;
+
 async function logWorkout(req, res) {
+    let connection = null;
     try {
         const planId = Number(req.body.planId);
         if (!Number.isInteger(planId)) {
@@ -335,12 +339,49 @@ async function logWorkout(req, res) {
             return res.status(404).json({ message: "Workout plan not found." });
         }
 
-        await db.query("INSERT INTO workout_logs (user_id, plan_id) VALUES (?, ?)", [req.session.userId, planId]);
+        connection = await db.getConnection();
+        await connection.beginTransaction();
 
-        const [count] = await db.query("SELECT COUNT(*) AS total FROM workout_logs WHERE user_id = ?", [req.session.userId]);
+        // Lock this user's row so two quick requests are checked one after the other
+        await connection.query("SELECT id FROM users WHERE id = ? FOR UPDATE", [req.session.userId]);
+
+        // The same plan sent again within a minute is a repeated click, not a new workout
+        const [repeated] = await connection.query(
+            `SELECT id FROM workout_logs
+             WHERE user_id = ? AND plan_id = ? AND completed_at > DATE_SUB(NOW(), INTERVAL 1 MINUTE)`,
+            [req.session.userId, planId]
+        );
+
+        if (repeated.length === 0) {
+            const [recent] = await connection.query(
+                `SELECT COUNT(*) AS total FROM workout_logs
+                 WHERE user_id = ? AND completed_at > DATE_SUB(NOW(), INTERVAL 12 HOUR)`,
+                [req.session.userId]
+            );
+
+            if (recent[0].total >= maxWorkoutsPer12Hours) {
+                await connection.rollback();
+                return res.status(429).json({
+                    message: "You have reached the limit of " + maxWorkoutsPer12Hours +
+                        " completed workouts in 12 hours. Great work! Rest up and come back later."
+                });
+            }
+
+            await connection.query("INSERT INTO workout_logs (user_id, plan_id) VALUES (?, ?)", [req.session.userId, planId]);
+        }
+
+        const [count] = await connection.query("SELECT COUNT(*) AS total FROM workout_logs WHERE user_id = ?", [req.session.userId]);
+        await connection.commit();
         res.status(201).json({ message: "Workout completed!", totalWorkouts: count[0].total });
     } catch (error) {
+        if (connection !== null) {
+            await connection.rollback();
+        }
         serverError(res, error);
+    } finally {
+        if (connection !== null) {
+            connection.release();
+        }
     }
 }
 

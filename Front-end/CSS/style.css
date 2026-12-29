@@ -463,6 +463,14 @@ label {
     gap: 18px;
 }
 
+.hero-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    display: block;
+}
+
 .hero-visual-header {
     display: flex;
     align-items: center;
@@ -781,6 +789,34 @@ body.light-mode .auth-visual {
     color: #A8ACA3;
     font-size: 15px;
     line-height: 1.6;
+}
+
+.auth-visual-image {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    display: block;
+}
+
+.auth-visual-photo {
+    max-width: 420px;
+}
+
+.photo-credit {
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.auth-visual .photo-credit {
+    color: #A8ACA3;
+}
+
+.photo-credit a {
+    color: inherit;
+    text-decoration: underline;
 }
 
 .auth-visual-stats {

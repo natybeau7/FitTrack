@@ -104,6 +104,9 @@ async function completeWorkout() {
         return;
     }
 
+    let button = document.querySelector(".complete-workout");
+    button.disabled = true;
+
     try {
         let response = await fetch("/api/workout-logs", {
             method: "POST",
@@ -125,6 +128,8 @@ async function completeWorkout() {
         showWorkoutMessage("Workout completed! Total workouts logged: " + result.totalWorkouts, true);
     } catch (error) {
         showWorkoutMessage("Could not reach the server. Please try again.", false);
+    } finally {
+        button.disabled = false;
     }
 }
 
