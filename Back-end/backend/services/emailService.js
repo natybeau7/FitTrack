@@ -29,7 +29,33 @@ async function sendWithResend(toEmail, code) {
     }
 }
 
-// Way 2: Brevo (https://www.brevo.com). It sends the email over normal HTTPS,
+// Way 2: Mailjet (https://www.mailjet.com). You only verify one sender email address, no domain needed.
+async function sendWithMailjet(toEmail, code) {
+    const login = process.env.MAILJET_API_KEY + ":" + process.env.MAILJET_SECRET_KEY;
+
+    const response = await fetch("https://api.mailjet.com/v3.1/send", {
+        method: "POST",
+        headers: {
+            "Authorization": "Basic " + Buffer.from(login).toString("base64"),
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            Messages: [{
+                From: { Email: process.env.EMAIL_FROM || process.env.EMAIL_USER, Name: "FitTrack" },
+                To: [{ Email: toEmail }],
+                Subject: emailSubject,
+                TextPart: makeEmailText(code)
+            }]
+        }),
+        signal: AbortSignal.timeout(15000)
+    });
+
+    if (!response.ok) {
+        throw new Error("Mailjet answered with status " + response.status + ": " + (await response.text()));
+    }
+}
+
+// Way 3: Brevo (https://www.brevo.com). It sends the email over normal HTTPS,
 // so it also works on hosts that block the Gmail mail ports (like Render's free plan).
 async function sendWithBrevo(toEmail, code) {
     const response = await fetch("https://api.brevo.com/v3/smtp/email", {
@@ -52,7 +78,7 @@ async function sendWithBrevo(toEmail, code) {
     }
 }
 
-// Way 3: Gmail with an App Password. The short time limits make it fail fast
+// Way 4: Gmail with an App Password. The short time limits make it fail fast
 // instead of freezing when the host does not allow mail connections.
 async function sendWithGmail(toEmail, code) {
     const transporter = nodemailer.createTransport({
@@ -72,11 +98,16 @@ async function sendWithGmail(toEmail, code) {
 }
 
 // Sends the 6-digit password reset code to the user's email.
-// Resend is used when RESEND_API_KEY is set, then Brevo when BREVO_API_KEY is set,
+// Resend is used when RESEND_API_KEY is set, then Mailjet, then Brevo,
 // otherwise Gmail (EMAIL_USER and EMAIL_APP_PASSWORD).
 async function sendResetCode(toEmail, code) {
     if (process.env.RESEND_API_KEY) {
         await sendWithResend(toEmail, code);
+        return;
+    }
+
+    if (process.env.MAILJET_API_KEY && process.env.MAILJET_SECRET_KEY) {
+        await sendWithMailjet(toEmail, code);
         return;
     }
 
