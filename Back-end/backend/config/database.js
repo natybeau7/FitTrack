@@ -45,7 +45,8 @@ const createTableQueries = [
         muscle_group VARCHAR(50) NOT NULL,
         equipment VARCHAR(50) NOT NULL,
         instructions TEXT NOT NULL,
-        source VARCHAR(20) NOT NULL DEFAULT 'local'
+        source VARCHAR(20) NOT NULL DEFAULT 'local',
+        image_url VARCHAR(500) NULL
     )`,
 
     `CREATE TABLE IF NOT EXISTS plan_exercises (
@@ -87,6 +88,22 @@ const createTableQueries = [
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
     )`,
 
+    // Exercise GIFs downloaded from WorkoutX are kept here, so each GIF is downloaded only once
+    `CREATE TABLE IF NOT EXISTS exercise_gifs (
+        gif_id VARCHAR(20) PRIMARY KEY,
+        image LONGBLOB NOT NULL
+    )`,
+
+    // Codes sent by email for the "Forgot password" page. Only a hash of the code is saved.
+    `CREATE TABLE IF NOT EXISTS password_resets (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        email VARCHAR(150) NOT NULL,
+        code_hash VARCHAR(255) NOT NULL,
+        attempts INT NOT NULL DEFAULT 0,
+        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        expires_at DATETIME NOT NULL
+    )`,
+
     // Extra table: foods used for food search when the nutrition API is not available
     `CREATE TABLE IF NOT EXISTS local_foods (
         id INT AUTO_INCREMENT PRIMARY KEY,
@@ -102,6 +119,9 @@ const createTableQueries = [
 const addColumnQueries = [
     "ALTER TABLE weight_records ADD COLUMN created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP",
     "ALTER TABLE meals ADD COLUMN created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP",
+
+    // Exercise picture or GIF. NULL = not looked up yet, empty text = looked up but none was found
+    "ALTER TABLE exercises ADD COLUMN image_url VARCHAR(500) NULL",
 
     // Nutrition details. They stay empty (NULL) when the value is not known.
     "ALTER TABLE meals ADD COLUMN protein DECIMAL(6,1) NULL",
@@ -128,12 +148,21 @@ const seedExercises = [
     ["Lunges", "Legs", "None", "Step forward and lower your hips until both knees are bent at 90 degrees."],
     ["Diamond Push-ups", "Triceps", "None", "Place hands close together under your chest and lower slowly."],
     ["Bulgarian Split Squats", "Legs", "Bench", "Rest your back foot on a bench and lower into a single-leg squat."],
-    ["Pike Push-ups", "Shoulders", "None", "Form an inverted V with your body and lower your head toward the floor."],
+    ["Incline Push-up", "Chest", "None", "Place your hands on a bench or step, keep your body straight and lower your chest toward it."],
     ["Glute Bridges", "Glutes", "None", "Lie on your back with knees bent and lift your hips upward."],
     ["Jump Rope", "Full Body", "Jump rope", "Keep a steady pace with light jumps on the balls of your feet."],
     ["Squat Jumps", "Legs", "None", "Lower into a squat and explode upward into a jump."],
-    ["Skater Jumps", "Legs", "None", "Leap side to side from one foot to the other."],
-    ["Plank Jacks", "Core", "None", "In a plank position, jump your feet out and back together."]
+    ["Calf Raise", "Legs", "None", "Stand on the edge of a step, rise onto your toes and lower your heels slowly."],
+    ["Russian Twist", "Core", "None", "Sit with your knees bent and feet lifted, lean back and twist your body from side to side."]
+];
+
+// Three built-in exercises were replaced because no GIF exists for them.
+// Databases made before that get the new exercise in place of the old one (the plans keep working).
+// old name, new name, muscle group, instructions
+const replacedExercises = [
+    ["Pike Push-ups", "Incline Push-up", "Chest", "Place your hands on a bench or step, keep your body straight and lower your chest toward it."],
+    ["Skater Jumps", "Calf Raise", "Legs", "Stand on the edge of a step, rise onto your toes and lower your heels slowly."],
+    ["Plank Jacks", "Russian Twist", "Core", "Sit with your knees bent and feet lifted, lean back and twist your body from side to side."]
 ];
 
 // slug, name, description, level, days per week, then [exercise name, sets, reps or duration]
@@ -153,14 +182,14 @@ const seedPlans = [
     ["muscle-building", "Muscle Building", "Focus on strength training and muscle development.", "Intermediate", 4, [
         ["Diamond Push-ups", 4, "Repetitions: 10"],
         ["Bulgarian Split Squats", 4, "Repetitions: 10 each leg"],
-        ["Pike Push-ups", 3, "Repetitions: 10"],
+        ["Incline Push-up", 3, "Repetitions: 10"],
         ["Glute Bridges", 4, "Repetitions: 15"]
     ]],
     ["cardio-endurance", "Cardio & Endurance", "Improve your stamina, cardiovascular health, and endurance.", "Stamina", 5, [
         ["Jump Rope", 4, "Duration: 60 seconds"],
         ["Squat Jumps", 3, "Repetitions: 15"],
-        ["Skater Jumps", 3, "Duration: 45 seconds"],
-        ["Plank Jacks", 3, "Duration: 30 seconds"]
+        ["Calf Raise", 3, "Duration: 45 seconds"],
+        ["Russian Twist", 3, "Duration: 30 seconds"]
     ]]
 ];
 
@@ -224,6 +253,15 @@ async function addSampleData(db) {
             }
         }
         console.log("Sample workout plans added.");
+    }
+
+    // Replaces the old built-in exercises in older databases (the picture is looked up again)
+    for (let i = 0; i < replacedExercises.length; i++) {
+        const row = replacedExercises[i];
+        await db.query(
+            "UPDATE exercises SET name = ?, muscle_group = ?, instructions = ?, image_url = NULL WHERE name = ? AND source = 'local'",
+            [row[1], row[2], row[3], row[0]]
+        );
     }
 
     // Adds foods that are missing and fills the details of older rows
@@ -292,12 +330,20 @@ async function setupDatabase() {
     poolSettings.dateStrings = true;
     pool = mysql.createPool(poolSettings);
 
+    // The first time the exercise_gifs table is created, the exercise pictures looked up earlier
+    // (from another source) are cleared, so they are looked up again and get GIFs.
+    const [gifTable] = await pool.query("SHOW TABLES LIKE 'exercise_gifs'");
+    const gifTableIsNew = gifTable.length === 0;
+
     // Step 4: create the tables and the sample data
     for (let i = 0; i < createTableQueries.length; i++) {
         await pool.query(createTableQueries[i]);
     }
     for (let i = 0; i < addColumnQueries.length; i++) {
         await runAddColumnQuery(pool, addColumnQueries[i]);
+    }
+    if (gifTableIsNew) {
+        await pool.query("UPDATE exercises SET image_url = NULL");
     }
     await addSampleData(pool);
 

@@ -2402,3 +2402,15 @@ button:disabled {
         width: 100%;
     }
 }
+
+/* Exercise demonstration picture or GIF on the workout details page */
+.exercise-gif {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    max-height: 240px;
+    object-fit: contain;
+    margin: 12px 0;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface-low);
+}

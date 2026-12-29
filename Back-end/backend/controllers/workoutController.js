@@ -62,7 +62,7 @@ async function getPlan(req, res) {
         }
 
         const [rows] = await db.query(
-            `SELECT e.name, e.muscle_group, e.equipment, e.instructions, pe.sets, pe.reps_or_duration
+            `SELECT e.id AS exercise_id, e.name, e.muscle_group, e.equipment, e.instructions, e.image_url, pe.sets, pe.reps_or_duration
              FROM plan_exercises pe
              JOIN exercises e ON e.id = pe.exercise_id
              WHERE pe.plan_id = ?
@@ -72,7 +72,14 @@ async function getPlan(req, res) {
 
         const exercises = [];
         for (let i = 0; i < rows.length; i++) {
+            // NULL means we never looked for a picture. We look once and save the answer
+            // (an empty text means "looked, but nothing was found").
+            if (rows[i].image_url === null) {
+                rows[i].image_url = await findAndSaveImage(db, rows[i].exercise_id, rows[i].name);
+            }
+
             exercises.push({
+                image: rows[i].image_url === "" ? null : rows[i].image_url,
                 name: rows[i].name,
                 muscleGroup: rows[i].muscle_group,
                 equipment: rows[i].equipment,
@@ -93,6 +100,84 @@ async function getPlan(req, res) {
         });
     } catch (error) {
         serverError(res, error);
+    }
+}
+
+// Only web pictures (https) and our own GIF addresses are saved. Anything else becomes an empty text.
+function cleanImageAddress(address) {
+    if (typeof address !== "string") {
+        return "";
+    }
+    if (address.indexOf("/api/gifs/") === 0 && exerciseService.isGifId(address.slice(10))) {
+        return address;
+    }
+    if (address.indexOf("https://") === 0) {
+        return address.slice(0, 500);
+    }
+    return "";
+}
+
+// Looks for an exercise picture/GIF online and saves the result in the exercises table
+async function findAndSaveImage(db, exerciseId, exerciseName) {
+    let image = "";
+    try {
+        const found = await exerciseService.findImageByName(exerciseName);
+        if (found !== null) {
+            image = found.slice(0, 500);
+        }
+    } catch (error) {
+        // The online lists are not available now, so we try again the next time
+        return null;
+    }
+
+    await db.query("UPDATE exercises SET image_url = ? WHERE id = ?", [image, exerciseId]);
+    return image;
+}
+
+// Sends one exercise GIF to the browser. The GIF is downloaded from WorkoutX only the first time
+// and then kept in our own database, because the free WorkoutX plan has only 500 requests.
+async function getGif(req, res) {
+    try {
+        const gifId = String(req.params.id || "");
+        if (!exerciseService.isGifId(gifId)) {
+            return res.status(404).send("Not found.");
+        }
+
+        const db = database.getPool();
+        const [rows] = await db.query("SELECT image FROM exercise_gifs WHERE gif_id = ?", [gifId]);
+
+        let picture = null;
+        if (rows.length > 0) {
+            picture = rows[0].image;
+        } else {
+            picture = await exerciseService.downloadGif(gifId);
+            if (picture === null) {
+                return res.status(404).send("Not found.");
+            }
+            await db.query("INSERT IGNORE INTO exercise_gifs (gif_id, image) VALUES (?, ?)", [gifId, picture]);
+        }
+
+        res.set("Content-Type", "image/gif");
+        res.set("Cache-Control", "private, max-age=86400");
+        res.send(picture);
+    } catch (error) {
+        console.log(error);
+        res.status(500).send("Something went wrong.");
+    }
+}
+
+// Runs once when the server starts: finds pictures for exercises that have none yet,
+// so the workout pages open fast.
+async function fillMissingImages() {
+    try {
+        const db = database.getPool();
+        const [rows] = await db.query("SELECT id, name FROM exercises WHERE image_url IS NULL");
+        for (let i = 0; i < rows.length; i++) {
+            await findAndSaveImage(db, rows[i].id, rows[i].name);
+        }
+        console.log("Exercise pictures checked: " + rows.length);
+    } catch (error) {
+        console.log("Could not fill the exercise pictures: " + error.message);
     }
 }
 
@@ -141,7 +226,7 @@ async function createPlan(req, res) {
             }
 
             let source = "custom";
-            if (exercises[i].source === "wger" || exercises[i].source === "workoutdb") {
+            if (exercises[i].source === "wger" || exercises[i].source === "workoutx") {
                 source = exercises[i].source;
             }
 
@@ -152,7 +237,8 @@ async function createPlan(req, res) {
                 muscleGroup: String(exercises[i].muscleGroup || "Other").trim().slice(0, 50),
                 equipment: String(exercises[i].equipment || "None").trim().slice(0, 50),
                 instructions: String(exercises[i].instructions || "No instructions added.").trim().slice(0, 1000),
-                source: source
+                source: source,
+                image: cleanImageAddress(exercises[i].image)
             });
         }
 
@@ -170,8 +256,8 @@ async function createPlan(req, res) {
         for (let i = 0; i < cleanExercises.length; i++) {
             const ex = cleanExercises[i];
             const [exerciseResult] = await connection.query(
-                "INSERT INTO exercises (name, muscle_group, equipment, instructions, source) VALUES (?, ?, ?, ?, ?)",
-                [ex.name, ex.muscleGroup, ex.equipment, ex.instructions, ex.source]
+                "INSERT INTO exercises (name, muscle_group, equipment, instructions, source, image_url) VALUES (?, ?, ?, ?, ?, ?)",
+                [ex.name, ex.muscleGroup, ex.equipment, ex.instructions, ex.source, ex.image]
             );
             await connection.query(
                 "INSERT INTO plan_exercises (plan_id, exercise_id, sets, reps_or_duration) VALUES (?, ?, ?, ?)",
@@ -295,4 +381,4 @@ async function searchExercises(req, res) {
     }
 }
 
-module.exports = { getPlans, getPlan, createPlan, deletePlan, logWorkout, getHistory, searchExercises };
+module.exports = { getPlans, getPlan, createPlan, deletePlan, logWorkout, getHistory, searchExercises, fillMissingImages, getGif };

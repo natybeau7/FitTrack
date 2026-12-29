@@ -15,6 +15,7 @@ const progressRoutes = require("./routes/progressRoutes");
 const nutritionRoutes = require("./routes/nutritionRoutes");
 const profileRoutes = require("./routes/profileRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
+const workoutController = require("./controllers/workoutController");
 
 const app = express();
 
@@ -67,7 +68,7 @@ app.get("/index.html", function (req, res) {
 });
 
 // Login and register: a user who is already logged in goes to the dashboard
-const loginPages = ["login", "register"];
+const loginPages = ["login", "register", "forgot-password"];
 
 for (let i = 0; i < loginPages.length; i++) {
     const pageName = loginPages[i];
@@ -139,6 +140,9 @@ async function startServer() {
                 process.exit(1);
             }
             console.log("FitTrack is running at http://localhost:" + port);
+
+            // Looks for exercise pictures in the background (the server does not wait for it)
+            workoutController.fillMissingImages();
         });
     } catch (error) {
         console.log("Could not start FitTrack: " + error.message);

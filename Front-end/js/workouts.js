@@ -81,6 +81,18 @@ async function loadWorkoutDetails() {
         addChip(chips, ex.equipment, "chip");
         card.appendChild(chips);
 
+        if (ex.image) {
+            let picture = document.createElement("img");
+            picture.className = "exercise-gif";
+            picture.src = ex.image;
+            picture.alt = "Demonstration of " + ex.name;
+            picture.loading = "lazy";
+            picture.onerror = function () {
+                picture.remove();
+            };
+            card.appendChild(picture);
+        }
+
         addLine(card, ex.instructions);
 
         exerciseListEl.appendChild(card);
