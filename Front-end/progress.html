@@ -18,7 +18,6 @@
                 </a>
 
                 <nav class="sidebar-nav" aria-label="Member navigation">
-                    <a href="index.html"><span>Home</span></a>
                     <a href="dashboard.html"><span>Dashboard</span></a>
                     <a href="workouts.html"><span>Workouts</span></a>
                     <a href="progress.html" class="active" aria-current="page"><span>Progress</span></a>
@@ -36,7 +35,8 @@
         <div class="app-main">
             <header class="app-topbar">
                 <div class="topbar-left">
-                    <button id="menu-btn" type="button" class="icon-btn" aria-label="Toggle navigation menu" aria-controls="app-sidebar" aria-expanded="false">☰</button>
+                    <button id="menu-btn" type="button" class="icon-btn" aria-label="Toggle navigation menu"
+                        aria-controls="app-sidebar" aria-expanded="false">☰</button>
                     <div class="topbar-title-group">
                         <h1>Your Progress</h1>
                         <p class="topbar-subtitle">Track your fitness journey and see how far you've come.</p>
@@ -74,10 +74,12 @@
                     <section class="weight-history panel-card">
                         <div>
                             <h2>Weight History</h2>
-                            <p style="margin-top: 4px; color: var(--text-secondary); font-size: 14px;">Monitor your weight changes over time.</p>
+                            <p style="margin-top: 4px; color: var(--text-secondary); font-size: 14px;">Monitor your
+                                weight changes over time.</p>
                         </div>
 
-                        <button class="record-weight" id="record-weight-btn" onclick="toggleWeightForm()">Record New Weight</button>
+                        <button class="record-weight" id="record-weight-btn" onclick="toggleWeightForm()">Record New
+                            Weight</button>
 
                         <div class="weight-form-box" id="weight-form-box">
                             <form id="weight-form" novalidate>
@@ -96,7 +98,8 @@
                             <h3 style="margin-bottom: 0;">Recent Records</h3>
                             <span class="status-badge neutral">Trend</span>
                         </div>
-                        <div id="weight-trend-bars" class="weight-trend-bars" aria-hidden="true" style="display: none;"></div>
+                        <div id="weight-trend-bars" class="weight-trend-bars" aria-hidden="true" style="display: none;">
+                        </div>
                         <div id="weight-history-list">
                             <p>No weight records yet. Click "Record New Weight" to add one.</p>
                         </div>
